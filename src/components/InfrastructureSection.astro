@@ -1,5 +1,6 @@
 ---
 import { SITE_CONFIG } from '../config/site.config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section id="infraestructura" class="border-b border-white/8 bg-[#06090F] py-20 sm:py-28">
@@ -10,7 +11,7 @@ import { SITE_CONFIG } from '../config/site.config';
         <div class="surface-card overflow-hidden rounded-2xl border-white/12">
           <div class="relative">
             <img
-              src="/images/byoc-architecture.jpg"
+              src={`${base}/images/byoc-architecture.jpg`}
               alt="Arquitectura BYOC GoHighLevel Cloudflare Railway WhatsApp"
               loading="lazy"
               class="h-64 w-full object-cover sm:h-72"

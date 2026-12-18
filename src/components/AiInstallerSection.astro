@@ -1,5 +1,6 @@
 ---
 import { SITE_CONFIG } from '../config/site.config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section id="instalacion-ia" class="border-b border-white/8 bg-[#06090F] py-20 sm:py-28">
@@ -18,7 +19,7 @@ import { SITE_CONFIG } from '../config/site.config';
       <div class="space-y-5 lg:col-span-5">
         <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#0B111C]">
           <img
-            src="/images/installer-pipeline.jpg"
+            src={`${base}/images/installer-pipeline.jpg`}
             alt="Pipeline visual del Instalador Inteligente de WhatsApp IS"
             loading="lazy"
             class="h-44 w-full object-cover sm:h-48"

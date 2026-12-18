@@ -1,0 +1,64 @@
+---
+import { SITE_CONFIG } from '../config/site.config';
+---
+
+<section class="bg-[#06090F] py-20 sm:py-24">
+  <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8" data-reveal>
+    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+      Da el salto a tu propia infraestructura
+    </p>
+    <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+      Tu WhatsApp. Tu infraestructura. Tus reglas.
+    </h2>
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+      Deja de pagar rentas mensuales por conectar WhatsApp QR en GoHighLevel. Instala WhatsApp IS con ayuda de tu asistente de IA y conserva el control de tus clientes.
+    </p>
+
+    <div class="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
+      <a
+        href="#oferta-fundador"
+        data-checkout-trigger
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-4 text-base font-bold text-slate-950 shadow-lg shadow-emerald-500/15 transition hover:bg-emerald-400"
+      >
+        <span>{SITE_CONFIG.hero.primaryCta}</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+      <a
+        href="#calculadora"
+        class="inline-flex items-center justify-center rounded-xl border border-white/15 px-7 py-4 text-base font-semibold text-white transition hover:bg-white/5"
+      >
+        Volver a la calculadora
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/8 bg-[#05070C] py-12 text-xs text-slate-400">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 border-b border-white/8 pb-8 md:flex-row md:items-center">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-bold text-white">{SITE_CONFIG.brand.productName}</span>
+          <span class="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
+            {SITE_CONFIG.brand.companyName}
+          </span>
+        </div>
+        <p class="mt-1.5 text-slate-400">{SITE_CONFIG.brand.tagline}</p>
+      </div>
+
+      <nav class="flex flex-wrap gap-5">
+        {SITE_CONFIG.navigation.map((item) => (
+          <a href={item.href} class="transition hover:text-white">{item.label}</a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="mt-6 space-y-2 leading-relaxed text-slate-500">
+      <p>{SITE_CONFIG.legal.qrDisclaimer}</p>
+      <p>{SITE_CONFIG.legal.trademarkNote}</p>
+      <p class="pt-2 text-slate-400">{SITE_CONFIG.legal.copyright}</p>
+    </div>
+  </div>
+</footer>

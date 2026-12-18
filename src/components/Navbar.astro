@@ -1,0 +1,92 @@
+---
+import { SITE_CONFIG } from '../config/site.config';
+---
+
+<header class="sticky top-0 z-40 border-b border-white/8 bg-[#06090F]/85 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+    <a href="#" class="group flex items-center gap-3">
+      <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/10 transition group-hover:border-emerald-400/60">
+        <svg class="h-5 w-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.65-1.18A9 9 0 1 0 12 3Z" />
+          <path d="M8.5 12h2l1.2-2.5 1.8 5 1.2-2.5h1.8" class="text-teal-300" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="leading-tight">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-bold tracking-tight text-white sm:text-base">{SITE_CONFIG.brand.productName}</span>
+          <span class="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-teal-300">BYOC</span>
+        </div>
+        <span class="block text-[11px] text-slate-400">por {SITE_CONFIG.brand.companyName}</span>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Navegación principal">
+      {SITE_CONFIG.navigation.map((item) => (
+        <a href={item.href} class="text-sm font-medium text-slate-300 transition hover:text-white">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="#oferta-fundador"
+        data-checkout-trigger
+        class="hidden rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 sm:inline-flex sm:items-center sm:gap-2"
+      >
+        <span>Acceso fundador ${SITE_CONFIG.pricing.founderPriceUsd}</span>
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition hover:border-white/25 hover:text-white lg:hidden"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-white/8 bg-[#06090F] px-4 py-4 lg:hidden">
+    <nav class="flex flex-col gap-3">
+      {SITE_CONFIG.navigation.map((item) => (
+        <a href={item.href} data-mobile-link class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="#oferta-fundador"
+        data-checkout-trigger
+        class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950"
+      >
+        {SITE_CONFIG.hero.primaryCta}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (!toggle || !menu) return;
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      menu.classList.toggle('hidden');
+    });
+    menu.querySelectorAll('[data-mobile-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.classList.add('hidden');
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,542 @@
+---
+import { SITE_CONFIG } from '../config/site.config';
+
+const { defaultCalculator, founderPriceUsd } = SITE_CONFIG.pricing;
+---
+
+<section id="calculadora" class="relative border-b border-white/8 bg-[#080D16] py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-reveal>
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+          Calculadora interactiva de ahorro
+        </p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Comprueba cuánto deja de fugarse en mensualidades de proveedores QR.
+        </h2>
+        <p class="mt-3 text-base text-slate-300">
+          Ajusta el tamaño de tu agencia y compara tu gasto actual frente a la licencia única de{' '}
+          <strong class="text-white">${founderPriceUsd} USD</strong> más tu propia infraestructura.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        {defaultCalculator.presets.map((preset) => (
+          <button
+            type="button"
+            data-calc-preset={preset.pricePerSubaccount}
+            class="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-slate-300 transition hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-300"
+          >
+            {preset.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-12">
+      <!-- Controls Panel -->
+      <div class="surface-card rounded-2xl p-6 sm:p-8 lg:col-span-5">
+        <h3 class="text-base font-bold text-white">Parámetros de tu operación</h3>
+        <p class="mt-1 text-xs text-slate-400">Desliza o escribe los valores reales de tu agencia.</p>
+
+        <div class="mt-6 space-y-6">
+          <!-- Subcuentas -->
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="calc-subaccounts" class="text-sm font-medium text-slate-200">
+                Número de subcuentas
+              </label>
+              <div class="flex items-center gap-1.5">
+                <input
+                  id="calc-subaccounts-num"
+                  type="number"
+                  min="1"
+                  max="25"
+                  value={defaultCalculator.subaccounts}
+                  class="w-16 rounded-lg border border-white/15 bg-[#06090F] px-2 py-1 text-right font-mono text-sm font-semibold text-white focus:border-emerald-400 focus:outline-none"
+                />
+              </div>
+            </div>
+            <input
+              id="calc-subaccounts"
+              type="range"
+              min="1"
+              max="25"
+              value={defaultCalculator.subaccounts}
+              class="is-slider mt-3"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-500">
+              <span>1 subcuenta</span>
+              <span>5 base</span>
+              <span>20 ampliable</span>
+              <span>25</span>
+            </div>
+          </div>
+
+          <!-- Números WhatsApp -->
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="calc-numbers" class="text-sm font-medium text-slate-200">
+                WhatsApp conectados
+              </label>
+              <input
+                id="calc-numbers-num"
+                type="number"
+                min="1"
+                max="25"
+                value={defaultCalculator.whatsappNumbers}
+                class="w-16 rounded-lg border border-white/15 bg-[#06090F] px-2 py-1 text-right font-mono text-sm font-semibold text-white focus:border-emerald-400 focus:outline-none"
+              />
+            </div>
+            <input
+              id="calc-numbers"
+              type="range"
+              min="1"
+              max="25"
+              value={defaultCalculator.whatsappNumbers}
+              class="is-slider mt-3"
+            />
+            <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-500">
+              <span>1 línea</span>
+              <span>5 base</span>
+              <span>20 ampliable</span>
+              <span>25</span>
+            </div>
+          </div>
+
+          <!-- Precio proveedor actual -->
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="calc-competitor-price" class="text-sm font-medium text-slate-200">
+                Precio mensual por subcuenta (proveedor actual)
+              </label>
+              <div class="flex items-center gap-1 rounded-lg border border-white/15 bg-[#06090F] px-2 py-1">
+                <span class="font-mono text-xs text-slate-400">$</span>
+                <input
+                  id="calc-competitor-price-num"
+                  type="number"
+                  min="5"
+                  max="80"
+                  value={defaultCalculator.competitorMonthlyPerSubaccountUsd}
+                  class="w-12 bg-transparent text-right font-mono text-sm font-semibold text-white focus:outline-none"
+                />
+              </div>
+            </div>
+            <input
+              id="calc-competitor-price"
+              type="range"
+              min="5"
+              max="80"
+              value={defaultCalculator.competitorMonthlyPerSubaccountUsd}
+              class="is-slider mt-3"
+            />
+            <p class="mt-1.5 text-[11px] text-slate-400">
+              Referencia de mercado: LeadConnector ($10 + Meta), WaGHL/Wazzap (~$19), GoGHL ($29).
+            </p>
+          </div>
+
+          <!-- Infraestructura propia -->
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="calc-infra-cost" class="text-sm font-medium text-slate-200">
+                Infraestructura propia estimada (USD/mes)
+              </label>
+              <div class="flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-[#06090F] px-2 py-1">
+                <span class="font-mono text-xs text-emerald-400">$</span>
+                <input
+                  id="calc-infra-cost-num"
+                  type="number"
+                  min="0"
+                  max="150"
+                  value={defaultCalculator.ownInfraMonthlyUsd}
+                  class="w-12 bg-transparent text-right font-mono text-sm font-semibold text-emerald-300 focus:outline-none"
+                />
+              </div>
+            </div>
+            <input
+              id="calc-infra-cost"
+              type="range"
+              min="0"
+              max="150"
+              value={defaultCalculator.ownInfraMonthlyUsd}
+              class="is-slider mt-3"
+            />
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                id="calc-auto-infra"
+                class="rounded border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 font-mono text-[10px] font-medium text-teal-300 transition hover:bg-teal-500/20"
+              >
+                Ajustar sugerencia según líneas
+              </button>
+              <span id="calc-infra-hint" class="font-mono text-[10px] text-slate-400">
+                Base Railway Hobby ~$5/mes + CF Free
+              </span>
+            </div>
+          </div>
+
+          <!-- Honest Railway Note -->
+          <div class="rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-3.5 text-xs leading-relaxed text-slate-300">
+            <strong class="text-amber-300">Transparencia de infraestructura:</strong> Cloudflare Workers + D1 cuenta con plan gratuito amplio para el router. Railway ofrece Trial/Free inicial (con suspensión por inactividad), pero <strong>no es gratuito para operación continua a cualquier volumen</strong>: considera desde ~$5 USD/mes (plan Hobby) y recursos adicionales al escalar sesiones o multimedia.
+          </div>
+        </div>
+      </div>
+
+      <!-- Results & Charts Panel -->
+      <div class="surface-card-highlight flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-7">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Proyección financiera</span>
+              <h3 class="mt-1 text-lg font-bold text-white">Tu ahorro estimado con WhatsApp IS</h3>
+            </div>
+            <div class="rounded-xl border border-emerald-500/30 bg-[#06090F] px-3.5 py-2 text-right">
+              <span class="block text-[10px] uppercase tracking-wider text-slate-400">Recuperación de licencia ($47)</span>
+              <span id="out-payback" class="font-mono text-base font-bold text-emerald-400 tabular-nums">~16 días</span>
+            </div>
+          </div>
+
+          <!-- Big Hero Savings Numbers -->
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-emerald-500/25 bg-[#06090F]/90 p-5">
+              <p class="text-xs font-medium text-slate-400">Ahorro en el primer año</p>
+              <p id="out-savings-year1" class="mt-2 font-mono text-3xl font-extrabold tracking-tight text-emerald-400 tabular-nums sm:text-4xl">
+                $1,033
+              </p>
+              <p id="out-savings-pct" class="mt-1.5 font-mono text-xs text-teal-300">
+                90.6% menos que tu proveedor actual
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-teal-500/25 bg-[#06090F]/90 p-5">
+              <p class="text-xs font-medium text-slate-400">Ahorro acumulado en 3 años</p>
+              <p id="out-savings-year3" class="mt-2 font-mono text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
+                $3,193
+              </p>
+              <p class="mt-1.5 font-mono text-xs text-slate-400">
+                Incluye licencia única de ${founderPriceUsd} + 36 meses de infra
+              </p>
+            </div>
+          </div>
+
+          <!-- Secondary KPI Row -->
+          <div class="mt-4 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-white/8 bg-[#06090F]/70 p-3.5">
+              <span class="block text-[11px] text-slate-400">Costo mensual actual</span>
+              <span id="out-current-monthly" class="mt-1 block font-mono text-lg font-bold text-slate-200 tabular-nums">$95/mes</span>
+            </div>
+            <div class="rounded-xl border border-white/8 bg-[#06090F]/70 p-3.5">
+              <span class="block text-[11px] text-slate-400">Costo anual actual</span>
+              <span id="out-current-annual" class="mt-1 block font-mono text-lg font-bold text-rose-300 tabular-nums">$1,140/año</span>
+            </div>
+            <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] p-3.5">
+              <span class="block text-[11px] text-emerald-200/80">1.er año con WhatsApp IS</span>
+              <span id="out-wis-year1" class="mt-1 block font-mono text-lg font-bold text-emerald-300 tabular-nums">$107/año</span>
+            </div>
+          </div>
+
+          <!-- Comparative Visual Bars + SVG 3-Year Curve -->
+          <div class="mt-6 rounded-2xl border border-white/8 bg-[#06090F]/90 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-white">Comparativa acumulada a 36 meses</span>
+              <div class="flex items-center gap-4 font-mono text-[11px]">
+                <span class="flex items-center gap-1.5 text-slate-300">
+                  <span class="h-2 w-2 rounded-full bg-rose-400"></span> Proveedor mensual
+                </span>
+                <span class="flex items-center gap-1.5 text-emerald-300">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span> WhatsApp IS
+                </span>
+              </div>
+            </div>
+
+            <!-- Bar comparison -->
+            <div class="mt-4 space-y-3">
+              <div>
+                <div class="mb-1 flex justify-between font-mono text-[11px]">
+                  <span class="text-slate-400">Proveedor tradicional (3 años)</span>
+                  <span id="bar-label-competitor" class="font-semibold text-rose-300 tabular-nums">$3,420</span>
+                </div>
+                <div class="h-3 w-full overflow-hidden rounded-full bg-white/5">
+                  <div
+                    id="bar-fill-competitor"
+                    class="h-full rounded-full bg-gradient-to-r from-rose-500/80 to-rose-400 transition-all duration-500"
+                    style="width: 100%"
+                  ></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="mb-1 flex justify-between font-mono text-[11px]">
+                  <span class="text-slate-300">WhatsApp IS ($47 + 36 meses infra)</span>
+                  <span id="bar-label-wis" class="font-semibold text-emerald-400 tabular-nums">$227</span>
+                </div>
+                <div class="h-3 w-full overflow-hidden rounded-full bg-white/5">
+                  <div
+                    id="bar-fill-wis"
+                    class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-500"
+                    style="width: 7%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SVG Trajectory Chart -->
+            <div class="mt-5">
+              <svg id="calc-svg-chart" viewBox="0 0 420 120" class="h-28 w-full overflow-visible" aria-label="Gráfico comparativo de gasto acumulado a 3 años">
+                <line x1="0" y1="100" x2="420" y2="100" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                <line x1="0" y1="55" x2="420" y2="55" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" stroke-width="1" />
+                <line x1="0" y1="10" x2="420" y2="10" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" stroke-width="1" />
+                <polygon id="svg-area-savings" points="0,100 420,10 420,93 0,98" fill="rgba(16,185,129,0.08)" />
+                <polyline id="svg-line-competitor" points="0,100 420,10" fill="none" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round" />
+                <polyline id="svg-line-wis" points="0,98 420,93" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+                <circle id="svg-dot-breakeven" cx="18" cy="98" r="4" fill="#2DD4BF" stroke="#06090F" stroke-width="2" />
+              </svg>
+              <div class="mt-1 flex justify-between font-mono text-[10px] text-slate-500">
+                <span>Mes 0 ($47)</span>
+                <span>Mes 12</span>
+                <span>Mes 24</span>
+                <span>Mes 36</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+          <p id="out-summary-note" class="text-xs text-slate-300">
+            Con <strong class="text-white">5 subcuentas</strong> y <strong class="text-white">5 líneas</strong>, recuperas tu licencia en menos de un mes.
+          </p>
+          <a
+            href="#oferta-fundador"
+            data-checkout-trigger
+            class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400"
+          >
+            Fijar licencia a ${founderPriceUsd} USD
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ founderPriceUsd, defaultCalc: defaultCalculator }}>
+  (function () {
+    const LICENSE = Number(founderPriceUsd) || 47;
+
+    const subRange = document.getElementById('calc-subaccounts');
+    const subNum = document.getElementById('calc-subaccounts-num');
+    const numRange = document.getElementById('calc-numbers');
+    const numNum = document.getElementById('calc-numbers-num');
+    const compRange = document.getElementById('calc-competitor-price');
+    const compNum = document.getElementById('calc-competitor-price-num');
+    const infraRange = document.getElementById('calc-infra-cost');
+    const infraNum = document.getElementById('calc-infra-cost-num');
+    const autoInfraBtn = document.getElementById('calc-auto-infra');
+    const infraHint = document.getElementById('calc-infra-hint');
+
+    const outMonthly = document.getElementById('out-current-monthly');
+    const outAnnual = document.getElementById('out-current-annual');
+    const outWisY1 = document.getElementById('out-wis-year1');
+    const outSaveY1 = document.getElementById('out-savings-year1');
+    const outSaveY3 = document.getElementById('out-savings-year3');
+    const outSavePct = document.getElementById('out-savings-pct');
+    const outPayback = document.getElementById('out-payback');
+    const outSummary = document.getElementById('out-summary-note');
+
+    const barCompLabel = document.getElementById('bar-label-competitor');
+    const barWisLabel = document.getElementById('bar-label-wis');
+    const barCompFill = document.getElementById('bar-fill-competitor');
+    const barWisFill = document.getElementById('bar-fill-wis');
+
+    const svgComp = document.getElementById('svg-line-competitor');
+    const svgWis = document.getElementById('svg-line-wis');
+    const svgArea = document.getElementById('svg-area-savings');
+    const svgDot = document.getElementById('svg-dot-breakeven');
+
+    const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+    const animState = {
+      saveY1: 0,
+      saveY3: 0,
+      raf: 0,
+    };
+
+    function animateValue(el, key, target) {
+      if (!el) return;
+      const start = animState[key] || 0;
+      const diff = target - start;
+      if (Math.abs(diff) < 1) {
+        animState[key] = target;
+        el.textContent = (target < 0 ? '-' : '') + fmtUsd(Math.abs(target));
+        return;
+      }
+      const startTime = performance.now();
+      const duration = 260;
+
+      function tick(now) {
+        const p = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const current = start + diff * eased;
+        animState[key] = current;
+        el.textContent = (current < 0 ? '-' : '') + fmtUsd(Math.abs(current));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function suggestedInfraForLines(lines) {
+      if (lines <= 5) return 5;
+      return 5 + Math.ceil((lines - 5) / 5) * 5;
+    }
+
+    function syncPair(rangeEl, numEl, min, max) {
+      rangeEl.addEventListener('input', () => {
+        numEl.value = rangeEl.value;
+        recalculate();
+      });
+      numEl.addEventListener('input', () => {
+        let v = parseFloat(numEl.value);
+        if (Number.isNaN(v)) return;
+        v = Math.max(min, Math.min(max, v));
+        rangeEl.value = String(v);
+        recalculate();
+      });
+      numEl.addEventListener('blur', () => {
+        let v = parseFloat(numEl.value);
+        if (Number.isNaN(v)) v = min;
+        v = Math.max(min, Math.min(max, v));
+        numEl.value = String(v);
+        rangeEl.value = String(v);
+        recalculate();
+      });
+    }
+
+    function recalculate() {
+      const subaccounts = Math.max(1, Number(subRange.value) || 1);
+      const lines = Math.max(1, Number(numRange.value) || 1);
+      const pricePerSub = Math.max(0, Number(compRange.value) || 0);
+      const infraMonthly = Math.max(0, Number(infraRange.value) || 0);
+
+      // Current monthly cost scales with subaccounts
+      const currentMonthly = subaccounts * pricePerSub;
+      const currentAnnual = currentMonthly * 12;
+      const current3Years = currentMonthly * 36;
+
+      const wisYear1 = LICENSE + infraMonthly * 12;
+      const wis3Years = LICENSE + infraMonthly * 36;
+
+      const savingsYear1 = currentAnnual - wisYear1;
+      const savingsYear3 = current3Years - wis3Years;
+      const pctSaved = currentAnnual > 0 ? Math.round((savingsYear1 / currentAnnual) * 100) : 0;
+
+      const netMonthlyDiff = currentMonthly - infraMonthly;
+      let paybackText = 'Sin ahorro neto';
+      let breakevenMonths = 36;
+      if (netMonthlyDiff > 0) {
+        const months = LICENSE / netMonthlyDiff;
+        breakevenMonths = Math.min(36, months);
+        if (months < 1) {
+          const days = Math.max(1, Math.round(months * 30));
+          paybackText = `~${days} días`;
+        } else {
+          paybackText = `~${months.toFixed(1)} meses`;
+        }
+      }
+
+      if (outMonthly) outMonthly.textContent = `${fmtUsd(currentMonthly)}/mes`;
+      if (outAnnual) outAnnual.textContent = `${fmtUsd(currentAnnual)}/año`;
+      if (outWisY1) outWisY1.textContent = `${fmtUsd(wisYear1)}/año`;
+
+      animateValue(outSaveY1, 'saveY1', savingsYear1);
+      animateValue(outSaveY3, 'saveY3', savingsYear3);
+
+      if (outSavePct) {
+        outSavePct.textContent =
+          savingsYear1 >= 0
+            ? `${pctSaved}% menos gasto en tu primer año`
+            : 'Ajusta el costo de infraestructura o subcuentas';
+      }
+      if (outPayback) outPayback.textContent = paybackText;
+
+      if (outSummary) {
+        outSummary.innerHTML =
+          netMonthlyDiff > 0
+            ? `Con <strong class="text-white">${subaccounts} subcuentas</strong> y <strong class="text-white">${lines} líneas</strong>, tu inversión de $${LICENSE} se recupera en <strong class="text-emerald-300">${paybackText}</strong>.`
+            : `Para ${subaccounts} subcuenta(s) con esos valores, compara si tu infraestructura estimada supera tu tarifa actual.`;
+      }
+
+      // Comparative bars
+      const maxBar = Math.max(current3Years, wis3Years, 1);
+      if (barCompLabel) barCompLabel.textContent = fmtUsd(current3Years);
+      if (barWisLabel) barWisLabel.textContent = fmtUsd(wis3Years);
+      if (barCompFill) barCompFill.style.width = `${Math.max(4, Math.round((current3Years / maxBar) * 100))}%`;
+      if (barWisFill) barWisFill.style.width = `${Math.max(4, Math.round((wis3Years / maxBar) * 100))}%`;
+
+      // SVG 36-month coordinates (Y: 100 = $0, 10 = maxBar)
+      const yOf = (val) => {
+        const clamped = Math.max(0, Math.min(maxBar, val));
+        return Math.round(100 - (clamped / maxBar) * 88);
+      };
+
+      const yComp0 = yOf(0);
+      const yComp36 = yOf(current3Years);
+      const yWis0 = yOf(LICENSE);
+      const yWis36 = yOf(wis3Years);
+
+      if (svgComp) svgComp.setAttribute('points', `0,${yComp0} 420,${yComp36}`);
+      if (svgWis) svgWis.setAttribute('points', `0,${yWis0} 420,${yWis36}`);
+      if (svgArea) {
+        svgArea.setAttribute(
+          'points',
+          `0,${yComp0} 420,${yComp36} 420,${yWis36} 0,${yWis0}`
+        );
+      }
+      if (svgDot) {
+        const xDot = Math.round((breakevenMonths / 36) * 420);
+        const yDot = yOf(breakevenMonths * currentMonthly);
+        svgDot.setAttribute('cx', String(Math.max(8, Math.min(412, xDot))));
+        svgDot.setAttribute('cy', String(Math.max(8, Math.min(100, yDot))));
+      }
+
+      if (infraHint) {
+        infraHint.textContent =
+          infraMonthly === 0
+            ? 'Modo prueba / Trial temporal (con pausa por inactividad)'
+            : `Est. Railway ($${infraMonthly}/mes) + Cloudflare Free`;
+      }
+    }
+
+    syncPair(subRange, subNum, 1, 25);
+    syncPair(numRange, numNum, 1, 25);
+    syncPair(compRange, compNum, 5, 80);
+    syncPair(infraRange, infraNum, 0, 150);
+
+    document.querySelectorAll('[data-calc-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-calc-preset');
+        if (!val) return;
+        compRange.value = val;
+        compNum.value = val;
+        recalculate();
+      });
+    });
+
+    if (autoInfraBtn) {
+      autoInfraBtn.addEventListener('click', () => {
+        const lines = Math.max(1, Number(numRange.value) || 1);
+        const suggested = suggestedInfraForLines(lines);
+        infraRange.value = String(suggested);
+        infraNum.value = String(suggested);
+        recalculate();
+      });
+    }
+
+    // Initialize default view immediately
+    animState.saveY1 =
+      defaultCalc.subaccounts * defaultCalc.competitorMonthlyPerSubaccountUsd * 12 -
+      (LICENSE + defaultCalc.ownInfraMonthlyUsd * 12);
+    animState.saveY3 =
+      defaultCalc.subaccounts * defaultCalc.competitorMonthlyPerSubaccountUsd * 36 -
+      (LICENSE + defaultCalc.ownInfraMonthlyUsd * 36);
+    recalculate();
+  })();
+</script>

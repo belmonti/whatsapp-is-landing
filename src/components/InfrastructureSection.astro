@@ -1,0 +1,97 @@
+---
+import { SITE_CONFIG } from '../config/site.config';
+---
+
+<section id="infraestructura" class="border-b border-white/8 bg-[#080D16] py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-reveal>
+    <div class="max-w-3xl">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+        Arquitectura transparente (BYOC)
+      </p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Tus propias cuentas. Cero servidores compartidos de terceros.
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+        WhatsApp IS se despliega íntegramente sobre tu cuenta de Cloudflare y tu cuenta de Railway. Idea Sintética no procesa ni retiene tus conversaciones en servidores intermedios.
+      </p>
+    </div>
+
+    <!-- Animated Architecture Flow Diagram -->
+    <div class="surface-card mt-10 rounded-2xl p-6 sm:p-8">
+      <div class="grid items-center gap-4 lg:grid-cols-7">
+        <!-- Node 1: GoHighLevel -->
+        <div class="rounded-2xl border border-white/15 bg-[#06090F] p-5 lg:col-span-1">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">CRM</span>
+          <h3 class="mt-1 text-base font-bold text-white">GoHighLevel</h3>
+          <p class="mt-1.5 text-xs text-slate-400">Conversaciones, Workflows, SIDE_NAV y OAuth Marketplace.</p>
+        </div>
+
+        <!-- Connector 1 -->
+        <div class="relative hidden h-8 items-center justify-center lg:flex">
+          <div class="h-[2px] w-full bg-white/10"></div>
+          <span class="flow-packet absolute left-0 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]"></span>
+        </div>
+
+        <!-- Node 2: Cloudflare -->
+        <div class="rounded-2xl border border-teal-500/35 bg-[#06090F] p-5 lg:col-span-1">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-teal-300">Tu cuenta</span>
+          <h3 class="mt-1 text-base font-bold text-white">Cloudflare</h3>
+          <p class="mt-1.5 text-xs text-slate-400">Router Worker, base D1, RBAC, cron alertas y portales /connect.</p>
+        </div>
+
+        <!-- Connector 2 -->
+        <div class="relative hidden h-8 items-center justify-center lg:flex">
+          <div class="h-[2px] w-full bg-white/10"></div>
+          <span class="flow-packet absolute left-0 h-2 w-2 rounded-full bg-teal-300 shadow-[0_0_8px_#2DD4BF]" style="animation-delay: 0.7s;"></span>
+        </div>
+
+        <!-- Node 3: Railway -->
+        <div class="rounded-2xl border border-emerald-500/35 bg-[#06090F] p-5 lg:col-span-1">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300">Tu cuenta</span>
+          <h3 class="mt-1 text-base font-bold text-white">Railway</h3>
+          <p class="mt-1.5 text-xs text-slate-400">Bridge Node.js + PostgreSQL cifrado AES-256-GCM y locks de sesión.</p>
+        </div>
+
+        <!-- Connector 3 -->
+        <div class="relative hidden h-8 items-center justify-center lg:flex">
+          <div class="h-[2px] w-full bg-white/10"></div>
+          <span class="flow-packet absolute left-0 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]" style="animation-delay: 1.4s;"></span>
+        </div>
+
+        <!-- Node 4: WhatsApp -->
+        <div class="rounded-2xl border border-emerald-500/40 bg-emerald-500/[0.08] p-5 lg:col-span-1">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300">Dispositivo</span>
+          <h3 class="mt-1 text-base font-bold text-white">WhatsApp</h3>
+          <p class="mt-1.5 text-xs text-slate-300">Sesiones vinculadas mediante QR con reconexión automática.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-teal-300 lg:hidden">
+        <span>GoHighLevel</span>
+        <span>↔</span>
+        <span>Cloudflare</span>
+        <span>↔</span>
+        <span>Railway</span>
+        <span>↔</span>
+        <span>WhatsApp</span>
+      </div>
+    </div>
+
+    <!-- Scalability & Free Tier Conditions -->
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class="surface-card rounded-2xl p-6">
+        <h3 class="text-lg font-bold text-white">Inicio accesible y escalabilidad bajo tu control</h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+          Puedes iniciar aprovechando el plan gratuito de Cloudflare Workers + D1 (hasta 100,000 peticiones diarias) y el Trial/Free de Railway cuando cumplas sus condiciones para pruebas iniciales. Para operar de forma continua 24/7 sin suspensión por inactividad y escalar desde {SITE_CONFIG.pricing.capacityLimits.defaultSubaccounts} hasta {SITE_CONFIG.pricing.capacityLimits.expandableUpTo} subcuentas o números, simplemente amplías tus recursos en Railway (plan Hobby desde ~$5 USD/mes base según consumo).
+        </p>
+      </div>
+
+      <div class="surface-card rounded-2xl border-amber-500/25 p-6">
+        <h3 class="text-lg font-bold text-amber-200">Aclaración técnica sobre conexión QR</h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+          {SITE_CONFIG.legal.qrDisclaimer} Recomendamos buenas prácticas de mensajería consentida y evitar envíos masivos no solicitados para proteger la reputación de tus líneas.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

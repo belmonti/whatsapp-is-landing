@@ -2,39 +2,39 @@
 import { SITE_CONFIG } from '../config/site.config';
 ---
 
-<section class="relative overflow-hidden border-b border-white/8 bg-tech-grid pt-14 pb-20 sm:pt-20 sm:pb-24">
+<section class="relative overflow-hidden border-b border-white/8 bg-tech-grid pt-12 pb-20 sm:pt-16 lg:pt-20 lg:pb-28">
   <div
-    class="pointer-events-none absolute inset-x-0 top-0 h-[440px]"
-    style="background: radial-gradient(60% 60% at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(45, 212, 191, 0.05) 45%, rgba(6, 9, 15, 0) 100%);"
+    class="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
+    style="background: radial-gradient(58% 60% at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(45, 212, 191, 0.05) 45%, rgba(6, 9, 15, 0) 100%);"
   ></div>
 
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-      <!-- Copy Column -->
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
+      <!-- Copy Column (Ultra-concise, scannable in < 5 seconds) -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-emerald-300">
           <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
           {SITE_CONFIG.hero.eyebrow}
         </div>
 
-        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-          Tu WhatsApp.<br />
-          <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-white bg-clip-text text-transparent">
-            Tu infraestructura.
+        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.03]">
+          {SITE_CONFIG.hero.headlineStart}<br />
+          <span class="font-editorial text-[1.15em] font-normal italic tracking-normal text-emerald-400">
+            {SITE_CONFIG.hero.headlineAccent}
           </span>
           <br />
-          Tus reglas.
+          {SITE_CONFIG.hero.headlineEnd}
         </h1>
 
-        <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
           {SITE_CONFIG.hero.subtitle}
         </p>
 
-        <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
             href="#oferta-fundador"
             data-checkout-trigger
-            class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/15 transition hover:bg-emerald-400 sm:text-base"
+            class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 sm:text-base"
           >
             <span>{SITE_CONFIG.hero.primaryCta}</span>
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -44,109 +44,120 @@ import { SITE_CONFIG } from '../config/site.config';
 
           <a
             href="#calculadora"
-            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.06] sm:text-base"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.07]"
           >
-            <svg class="h-4 w-4 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="4" y="2" width="16" height="20" rx="2" />
-              <path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8" />
-            </svg>
             <span>{SITE_CONFIG.hero.secondaryCta}</span>
+            <span class="font-mono text-xs text-teal-300">↓</span>
           </a>
         </div>
 
-        <ul class="mt-8 grid gap-2.5 sm:grid-cols-3">
+        <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-400">
           {SITE_CONFIG.hero.trustPills.map((pill) => (
-            <li class="flex items-start gap-2 rounded-xl border border-white/8 bg-[#0B111C]/90 px-3.5 py-2.5 text-xs font-medium text-slate-300">
-              <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="m5 12 5 5L20 7" />
               </svg>
               <span>{pill}</span>
-            </li>
+            </span>
           ))}
-        </ul>
+        </div>
       </div>
 
-      <!-- Product Architecture Visual Card -->
-      <div class="lg:col-span-5">
-        <div class="surface-card overflow-hidden rounded-2xl">
-          <!-- Window Topbar -->
-          <div class="flex items-center justify-between border-b border-white/8 bg-[#0B111C] px-4 py-3">
-            <div class="flex items-center gap-2">
+      <!-- Visual Dual-Device Product Composition (GHL Desktop + Mobile QR Overlap) -->
+      <div class="relative lg:col-span-6">
+        <!-- Floating Top Badge -->
+        <div class="absolute -top-4 right-4 z-20 hidden items-center gap-2 rounded-full border border-emerald-500/40 bg-[#0B111C] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-emerald-300 shadow-xl sm:inline-flex">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 pulse-ring"></span>
+          $0 / mes licencia · BYOC
+        </div>
+
+        <!-- Desktop GHL Window -->
+        <div class="surface-card overflow-hidden rounded-2xl border-white/12">
+          <div class="flex items-center justify-between border-b border-white/8 bg-[#0B0F17] px-4 py-2.5">
+            <div class="flex items-center gap-1.5">
               <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
-              <span class="ml-2 font-mono text-[11px] text-slate-400">ghl://panel/whatsapp-is</span>
             </div>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-              BYOC ACTIVO
-            </span>
+            <span class="font-mono text-[10px] text-slate-400">app.gohighlevel.com · Conversaciones</span>
+            <span class="w-10"></span>
           </div>
 
-          <div class="p-5 sm:p-6">
-            <!-- Header Inside Mockup -->
-            <div class="flex items-center justify-between border-b border-white/8 pb-4">
-              <div>
-                <p class="text-xs font-medium uppercase tracking-wider text-teal-300">Panel White Label integrado</p>
-                <h2 class="mt-0.5 text-base font-bold text-white">Agencia · 5 Líneas / 5 Subcuentas</h2>
+          <div class="grid bg-[#0B0F17] sm:grid-cols-12">
+            <!-- Mini GHL Sidebar -->
+            <div class="hidden border-r border-white/8 bg-[#111827] p-3 sm:col-span-4 sm:block">
+              <div class="flex items-center gap-2 pb-3">
+                <div class="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500/20 font-mono text-[10px] font-bold text-emerald-300">IS</div>
+                <span class="text-xs font-bold text-white">WhatsApp IS</span>
               </div>
-              <div class="text-right">
-                <p class="font-mono text-xs text-slate-400">Licencia</p>
-                <p class="font-mono text-sm font-bold text-emerald-400">$0 / mes</p>
+              <div class="space-y-1 text-[11px]">
+                <div class="rounded-md bg-blue-600/90 px-2.5 py-1.5 font-semibold text-white">Conversaciones</div>
+                <div class="rounded-md px-2.5 py-1.5 text-slate-400">Instancias (5/5)</div>
+                <div class="rounded-md px-2.5 py-1.5 text-slate-400">Workflows GHL</div>
+                <div class="rounded-md px-2.5 py-1.5 text-slate-400">Grupos &amp; Media</div>
               </div>
-            </div>
-
-            <!-- Live Slot Rows -->
-            <div class="mt-4 space-y-2.5">
-              <div class="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-500/[0.05] px-3.5 py-2.5">
-                <div class="flex items-center gap-3">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 font-mono text-xs font-semibold text-emerald-300">WA1</span>
-                  <div>
-                    <p class="text-xs font-semibold text-white">Ventas Principal · Subcuenta Propia</p>
-                    <p class="font-mono text-[11px] text-slate-400">SMS Provider · Workflows · Media 64 MB</p>
-                  </div>
-                </div>
-                <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">CONNECTED</span>
-              </div>
-
-              <div class="flex items-center justify-between rounded-xl border border-white/8 bg-[#06090F]/80 px-3.5 py-2.5">
-                <div class="flex items-center gap-3">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-500/15 font-mono text-xs font-semibold text-teal-300">WA2</span>
-                  <div>
-                    <p class="text-xs font-semibold text-white">Cliente Clínica · Subcuenta #2</p>
-                    <p class="font-mono text-[11px] text-slate-400">Portal /connect/:token · PIN activo</p>
-                  </div>
-                </div>
-                <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">CONNECTED</span>
-              </div>
-
-              <div class="flex items-center justify-between rounded-xl border border-white/8 bg-[#06090F]/80 px-3.5 py-2.5">
-                <div class="flex items-center gap-3">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-white/5 font-mono text-xs font-semibold text-slate-300">WA3</span>
-                  <div>
-                    <p class="text-xs font-semibold text-white">Grupos &amp; Comunidades · Subcuenta #3</p>
-                    <p class="font-mono text-[11px] text-slate-400">Send SMS nativo · Filtro 1:1 activo</p>
-                  </div>
-                </div>
-                <span class="rounded-md bg-teal-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-300">SYNC OK</span>
+              <div class="mt-4 rounded-lg border border-white/8 bg-[#0B0F17] p-2.5 font-mono text-[10px]">
+                <span class="text-slate-400">Tu Infra</span>
+                <p class="mt-1 text-emerald-400">CF Free + Railway</p>
               </div>
             </div>
 
-            <!-- Infra Ownership Footer -->
-            <div class="mt-5 rounded-xl border border-white/8 bg-[#06090F] p-3.5">
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="font-medium text-slate-400">Ruta de propiedad directa</span>
-                <span class="font-mono text-emerald-400">0 intermediarios</span>
+            <!-- Live Chat Thread -->
+            <div class="p-4 sm:col-span-8 sm:p-5">
+              <div class="flex items-center justify-between border-b border-white/8 pb-3">
+                <div>
+                  <p class="text-xs font-bold text-white">Camila Rojas · +56 9 8412 ••••</p>
+                  <p class="font-mono text-[10px] text-teal-300">Línea #WA1 · Etiqueta wsp-linea-1</p>
+                </div>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                  Sync bidireccional
+                </span>
               </div>
-              <div class="mt-2.5 flex items-center justify-between gap-1 font-mono text-[10px] text-slate-300">
-                <span class="rounded border border-white/10 bg-white/5 px-2 py-1">GHL</span>
-                <span class="text-emerald-400">↔</span>
-                <span class="rounded border border-white/10 bg-white/5 px-2 py-1">Tu Cloudflare</span>
-                <span class="text-teal-300">↔</span>
-                <span class="rounded border border-white/10 bg-white/5 px-2 py-1">Tu Railway</span>
-                <span class="text-emerald-400">↔</span>
-                <span class="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-emerald-300">WhatsApp</span>
+
+              <div class="mt-4 space-y-3 text-xs">
+                <div class="max-w-[82%] rounded-xl rounded-tl-none border border-white/10 bg-[#182234] px-3.5 py-2.5 text-slate-200">
+                  Hola, quiero agendar una demo para mi clínica.
+                  <span class="mt-1 block font-mono text-[9px] text-slate-400">WA_TO_GHL · 11:42</span>
+                </div>
+
+                <div class="ml-auto max-w-[84%] rounded-xl rounded-tr-none border border-emerald-500/30 bg-emerald-500/15 px-3.5 py-2.5 text-emerald-50">
+                  ¡Perfecto Camila! Enviado desde Workflow GoHighLevel.
+                  <span class="mt-1 block text-right font-mono text-[9px] text-emerald-300">GHL_TO_WA · Leído ✓✓</span>
+                </div>
               </div>
+
+              <div class="mt-4 flex items-center justify-start gap-3 rounded-lg border border-white/8 bg-[#111827] px-3 py-2 font-mono text-[10px] text-slate-400 sm:pb-6">
+                <span>Canal: SMS Provider (QR)</span>
+                <span class="text-emerald-400">· Media 64 MB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlapped Mobile Phone Frame (WhatsApp QR + Instant Sync) -->
+        <div class="surface-card mt-4 rounded-2xl border-emerald-500/30 bg-[#0D1422] p-3.5 shadow-2xl sm:ml-auto sm:-mt-7 sm:mr-3 sm:w-64 sm:relative sm:z-10">
+          <div class="flex items-center justify-between border-b border-white/8 pb-2">
+            <span class="font-mono text-[10px] font-semibold text-emerald-300">WhatsApp Vinculado</span>
+            <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[9px] text-emerald-300">CONNECTED</span>
+          </div>
+          <div class="mt-3 flex items-center gap-3">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
+              <svg viewBox="0 0 100 100" class="h-full w-full text-slate-950" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="7" />
+                <rect x="15" y="15" width="10" height="10" />
+                <rect x="66" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="7" />
+                <rect x="75" y="15" width="10" height="10" />
+                <rect x="6" y="66" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="7" />
+                <rect x="15" y="75" width="10" height="10" />
+                <rect x="44" y="44" width="14" height="14" rx="2" fill="#10B981" />
+                <rect x="66" y="48" width="12" height="12" />
+                <rect x="48" y="70" width="14" height="14" />
+                <rect x="72" y="70" width="16" height="16" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="truncate text-xs font-bold text-white">5 a 20 líneas activas</p>
+              <p class="font-mono text-[10px] text-slate-400">Sin Meta API · Sin cobro/msg</p>
             </div>
           </div>
         </div>

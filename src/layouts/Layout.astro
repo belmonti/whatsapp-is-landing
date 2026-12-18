@@ -43,13 +43,11 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -57,7 +55,6 @@ const structuredData = {
   <body class="bg-[#06090F] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
     <slot />
 
-    <!-- Modal preparado para futura activación de pasarela de pago -->
     <div
       id="checkout-preview-modal"
       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
@@ -65,7 +62,7 @@ const structuredData = {
       aria-modal="true"
       aria-labelledby="checkout-modal-title"
     >
-      <div class="surface-card relative w-full max-w-lg rounded-2xl p-6 sm:p-8">
+      <div class="surface-card relative w-full max-w-md rounded-2xl p-6 sm:p-7">
         <button
           type="button"
           data-close-checkout-modal
@@ -77,51 +74,31 @@ const structuredData = {
           </svg>
         </button>
 
-        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-medium text-emerald-300">
           Oferta Fundador · ${SITE_CONFIG.pricing.founderPriceUsd} USD pago único
-        </div>
+        </span>
 
-        <h3 id="checkout-modal-title" class="text-xl font-bold text-white">
+        <h3 id="checkout-modal-title" class="mt-4 text-lg font-bold text-white">
           {SITE_CONFIG.checkout.previewNoticeTitle}
         </h3>
-        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
           {SITE_CONFIG.checkout.previewNoticeBody}
         </p>
 
-        <div class="mt-5 rounded-xl border border-white/10 bg-[#06090F] p-4 text-xs text-slate-300">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2">
-            <span class="text-slate-400">Licencia vitalicia WhatsApp IS</span>
-            <span class="font-mono font-semibold text-emerald-400">${SITE_CONFIG.pricing.founderPriceUsd} USD</span>
-          </div>
-          <div class="mt-2 flex items-center justify-between">
-            <span class="text-slate-400">Estado de pasarela</span>
-            <span class="font-mono text-teal-300">En revisión (sin cobro activo)</span>
-          </div>
-        </div>
-
-        <div class="mt-6 flex flex-wrap justify-end gap-3">
+        <div class="mt-6 flex justify-end gap-3">
           <button
             type="button"
             data-close-checkout-modal
-            class="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/5"
+            class="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
           >
-            Seguir revisando la página
+            Entendido
           </button>
-          <a
-            href="#oferta-fundador"
-            data-close-checkout-modal
-            class="rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
-          >
-            Ver detalle de la oferta
-          </a>
         </div>
       </div>
     </div>
 
     <script is:inline define:vars={{ checkoutConfig: SITE_CONFIG.checkout }}>
       (function () {
-        // Scroll reveal observer
         const revealEls = document.querySelectorAll('[data-reveal]');
         if ('IntersectionObserver' in window) {
           const io = new IntersectionObserver(
@@ -133,14 +110,13 @@ const structuredData = {
                 }
               }
             },
-            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+            { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
           );
           revealEls.forEach((el) => io.observe(el));
         } else {
           revealEls.forEach((el) => el.setAttribute('data-reveal', 'visible'));
         }
 
-        // Centralized future checkout hook
         const modal = document.getElementById('checkout-preview-modal');
         const openModal = () => {
           if (!modal) return;

@@ -1,73 +1,122 @@
 ---
-import { SITE_CONFIG } from '../config/site.config';
 ---
 
-<section id="caracteristicas" class="border-b border-white/8 bg-[#080D16] py-20 sm:py-24">
+<section id="capacidades" class="border-b border-white/8 bg-[#080D16] py-20 sm:py-28">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-reveal>
-    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-      <div class="max-w-3xl">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
-          Capacidades del sistema
+    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+          03 / Capacidades esenciales
         </p>
-        <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Todo lo que una agencia GoHighLevel necesita, con transparencia técnica total.
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Todo lo necesario para operar como agencia, sin relleno.
         </h2>
-        <p class="mt-3 text-base text-slate-300">
-          Cada funcionalidad distingue con claridad lo que está verificado en operación de lo que depende de compatibilidad de WhatsApp o sigue en validación ampliada.
-        </p>
       </div>
-
-      <div class="flex flex-wrap gap-2 font-mono text-[11px]">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Verificado
-        </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-amber-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span> Validación ampliada
-        </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-teal-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-teal-400"></span> Según compatibilidad
-        </span>
+      <div class="flex flex-wrap gap-2 font-mono text-[10px]">
+        <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-300">Verificado</span>
+        <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-amber-300">Conversation AI: validación ampliada</span>
       </div>
     </div>
 
-    <!-- Bento Grid -->
-    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {SITE_CONFIG.features.map((feat) => {
-        const statusStyles =
-          feat.status === 'verified'
-            ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'
-            : feat.status === 'pilot_validation'
-              ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
-              : 'border-teal-500/30 bg-teal-500/10 text-teal-300';
-
-        const spanClass = feat.span === 'wide' ? 'lg:col-span-2' : '';
-
-        return (
-          <article class={`surface-card flex flex-col justify-between rounded-2xl p-6 transition hover:border-white/20 ${spanClass}`}>
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#06090F] text-emerald-400">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </span>
-                <span class={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${statusStyles}`}>
-                  {feat.statusLabel}
-                </span>
-              </div>
-
-              <h3 class="mt-4 text-base font-bold text-white sm:text-lg">{feat.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-300">{feat.description}</p>
+    <!-- Asymmetric 12-Col Visual Bento (4 rich cards with micro-UIs) -->
+    <div class="mt-10 grid gap-5 lg:grid-cols-12">
+      <!-- Card 1 (7 cols): Multi-número + Multi-subcuenta -->
+      <article class="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-7">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">Multi-número y Multi-subcuenta aislada</h3>
+            <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">Verificado</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Inicia con <strong class="text-white">5 subcuentas y 5 líneas</strong> (ampliables hasta 20 según recursos) con enrutamiento inteligente <code class="text-emerald-300">#WA1..#WAN</code> y roles Dueño/Empleado.
+          </p>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {['#WA1 Propia', '#WA2 Clínica', '#WA3 Ventas', '#WA4 Soporte', '#WA5 Grupos'].map((slot, i) => (
+            <div class={`rounded-xl border px-2.5 py-2 font-mono text-[10px] ${i < 3 ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200' : 'border-white/10 bg-[#06090F] text-slate-300'}`}>
+              <span class="block font-bold">{slot.split(' ')[0]}</span>
+              <span class="text-slate-400">{slot.split(' ')[1]}</span>
             </div>
+          ))}
+        </div>
+      </article>
 
-            {feat.badgeNote && (
-              <p class="mt-4 rounded-lg border border-white/8 bg-[#06090F] px-3 py-2 font-mono text-[11px] text-slate-400">
-                {feat.badgeNote}
-              </p>
-            )}
-          </article>
-        );
-      })}
+      <!-- Card 2 (5 cols): Bidireccional + Workflows + Conversation AI -->
+      <article class="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-5">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">Conversaciones, Workflows &amp; IA</h3>
+            <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-300">Piloto IA</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Mensajería bidireccional en GHL, automatizaciones nativas y compatibilidad prevista con <strong class="text-white">Conversation AI</strong> vía SMS (validada en piloto; validación ampliada en curso).
+          </p>
+        </div>
+        <div class="mt-5 flex items-center justify-between rounded-xl border border-white/10 bg-[#06090F] px-3.5 py-2.5 font-mono text-[11px]">
+          <span class="text-slate-300">Customer Replied</span>
+          <span class="text-emerald-400">→</span>
+          <span class="text-teal-300">Send SMS</span>
+          <span class="text-emerald-400">→</span>
+          <span class="text-emerald-300">WhatsApp QR</span>
+        </div>
+      </article>
+
+      <!-- Card 3 (5 cols): White Label + Portal /connect -->
+      <article class="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-5">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">White Label + Enlaces /connect</h3>
+            <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">Verificado</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Tu logo, colores, modo día/nocturno y enlaces privados <code class="text-teal-300">/connect/:token</code> con PIN para que tus clientes escaneen su QR sin ver tu infraestructura.
+          </p>
+        </div>
+        <div class="mt-5 flex items-center justify-between rounded-xl border border-white/10 bg-[#06090F] px-3.5 py-2.5 font-mono text-[11px]">
+          <span class="flex items-center gap-2 text-slate-200">
+            <span class="h-3 w-3 rounded-full bg-emerald-400"></span>
+            <span class="h-3 w-3 rounded-full bg-teal-400"></span>
+            <span class="h-3 w-3 rounded-full bg-blue-500"></span>
+            Tu Marca
+          </span>
+          <span class="text-teal-300">PIN PBKDF2 ✓</span>
+        </div>
+      </article>
+
+      <!-- Card 4 (7 cols): Multimedia + Grupos + Constructor -->
+      <article class="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-7">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">Multimedia, Grupos y Constructor Interactivo</h3>
+            <span class="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] text-teal-300">#poll verificado · 1:1 según compatibilidad</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Envía audios, imágenes, documentos y videos vía Media Storage, gestiona grupos sin contaminar chats 1:1 y arma encuestas nativas (<code class="text-emerald-300">#poll</code>) o botones/listas 1:1 experimentales.
+          </p>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2 font-mono text-[11px]">
+          <span class="rounded-lg border border-white/10 bg-[#06090F] px-3 py-1.5 text-slate-200">Imagen ≤ 16 MB</span>
+          <span class="rounded-lg border border-white/10 bg-[#06090F] px-3 py-1.5 text-slate-200">Video ≤ 64 MB</span>
+          <span class="rounded-lg border border-white/10 bg-[#06090F] px-3 py-1.5 text-slate-200">Docs ≤ 25 MB</span>
+          <span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-300">Grupos GHL</span>
+          <span class="rounded-lg border border-teal-500/30 bg-teal-500/10 px-3 py-1.5 text-teal-300">#poll / #btn*</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Compact 1-Line Technical Strip (Zero repetitive cards) -->
+    <div class="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        { label: 'Reconexión automática', note: 'Backoff + 2 min persistente' },
+        { label: 'Centro de Notificaciones', note: 'Cron Cloudflare cada 5 min' },
+        { label: 'Consumo de Railway', note: 'Monitor en vivo dentro de GHL' },
+        { label: 'Edición y borrado', note: '15 min editar · 48 h eliminar' },
+      ].map((item) => (
+        <div class="flex items-center justify-between rounded-xl border border-white/8 bg-[#06090F] px-4 py-3">
+          <span class="text-xs font-semibold text-white">{item.label}</span>
+          <span class="font-mono text-[10px] text-emerald-400">{item.note}</span>
+        </div>
+      ))}
     </div>
   </div>
 </section>

@@ -30,7 +30,7 @@ const iconPaths: Record<FeatureItem['icon'], string> = {
       </div>
       <div class="flex flex-wrap gap-2 font-mono text-[10px]">
         <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700">Disponible</span>
-        <span class="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 font-semibold text-amber-700">Piloto / RC local</span>
+        <span class="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 font-semibold text-amber-700">RC local</span>
       </div>
     </div>
 
@@ -222,6 +222,28 @@ const iconPaths: Record<FeatureItem['icon'], string> = {
           </article>
         );
       })}
+    </div>
+
+    <!-- Post-Features CTA -->
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-r from-[#F0FDF9] via-white to-[#ECFEFF] p-6 sm:flex-row sm:px-8">
+      <div>
+        <p class="text-base font-extrabold text-[#071923] sm:text-lg">
+          Compra una vez. Personalízalo a tu manera.
+        </p>
+        <p class="text-xs text-slate-600 sm:text-sm">
+          Hoy puedes conseguir tu licencia vitalicia por ${SITE_CONFIG.pricing.savingsUsd} USD menos.
+        </p>
+      </div>
+      <a
+        href="#oferta"
+        data-checkout-trigger
+        class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#071923] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-600"
+      >
+        <span>Obtener licencia — ${SITE_CONFIG.pricing.founderPriceUsd} USD</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
     </div>
   </div>
 </section>

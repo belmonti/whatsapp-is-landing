@@ -1,0 +1,100 @@
+---
+import { SITE_CONFIG } from '../config/site.config';
+const { pricing } = SITE_CONFIG;
+---
+
+<div
+  id="launch-top-bar"
+  data-deadline={pricing.priceIncreaseDateIso}
+  data-launch-price={pricing.founderPriceUsd}
+  data-regular-price={pricing.nextPriceUsd}
+  class="bg-[#051923] px-3 py-2 text-center text-xs text-white sm:px-4"
+>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1">
+    <span id="launch-bar-copy" class="font-medium text-emerald-50">
+      Lanzamiento <strong class="text-emerald-400">${pricing.founderPriceUsd} USD</strong> (luego ${pricing.nextPriceUsd} USD) · Sube el {pricing.priceIncreaseLabel}
+    </span>
+
+    <span
+      id="launch-bar-timer"
+      class="inline-flex items-center gap-1 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300 tabular-nums"
+      aria-live="polite"
+    >
+      --d --h --m --s
+    </span>
+
+    <a
+      href="#oferta"
+      class="font-semibold text-white underline decoration-emerald-400/80 underline-offset-2 transition hover:text-emerald-300"
+    >
+      Aprovechar ahorro →
+    </a>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const bar = document.getElementById('launch-top-bar');
+    if (!bar) return;
+
+    const deadlineMs = Date.parse(bar.getAttribute('data-deadline') || '');
+    const launchPrice = bar.getAttribute('data-launch-price') || '47';
+    const regularPrice = bar.getAttribute('data-regular-price') || '127';
+
+    const copyEl = document.getElementById('launch-bar-copy');
+    const timerEl = document.getElementById('launch-bar-timer');
+
+    const pad = (n) => String(n).padStart(2, '0');
+
+    function tick() {
+      const diff = deadlineMs - Date.now();
+
+      if (Number.isNaN(deadlineMs) || diff <= 0) {
+        if (copyEl) copyEl.textContent = 'Precio regular vigente: $' + regularPrice + ' USD pago único';
+        if (timerEl) timerEl.classList.add('hidden');
+        document.querySelectorAll('[data-price-dynamic]').forEach((el) => {
+          el.textContent = '$' + regularPrice;
+        });
+        document.querySelectorAll('[data-price-increase-only]').forEach((el) => {
+          el.classList.add('hidden');
+        });
+        return false;
+      }
+
+      const totalSec = Math.floor(diff / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+
+      const text = `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+      if (timerEl) timerEl.textContent = text;
+
+      document.querySelectorAll('[data-countdown-display]').forEach((el) => {
+        el.textContent = text;
+      });
+      document.querySelectorAll('[data-cd-days]').forEach((el) => (el.textContent = pad(d)));
+      document.querySelectorAll('[data-cd-hours]').forEach((el) => (el.textContent = pad(h)));
+      document.querySelectorAll('[data-cd-mins]').forEach((el) => (el.textContent = pad(m)));
+      document.querySelectorAll('[data-cd-secs]').forEach((el) => (el.textContent = pad(s)));
+
+      if (diff < 86400 * 1000) {
+        if (copyEl) {
+          copyEl.innerHTML = `<strong class="text-amber-300">Últimas 24 horas para aprovechar el precio de lanzamiento</strong> ($${launchPrice} USD)`;
+        }
+        document.querySelectorAll('[data-urgency-message]').forEach((el) => {
+          el.textContent = 'Últimas 24 horas para aprovechar el precio de lanzamiento';
+          el.classList.remove('hidden');
+        });
+      }
+
+      return true;
+    }
+
+    if (tick()) {
+      const id = setInterval(() => {
+        if (!tick()) clearInterval(id);
+      }, 1000);
+    }
+  })();
+</script>

@@ -43,6 +43,17 @@ export interface ProductScreenItem {
   routeLabel: string;
 }
 
+export interface CompetitorBarItem {
+  name: string;
+  domain: string;
+  initials: string;
+  monthlyUsd: number;
+  yearlyUsd: number;
+  billingLabel: string;
+  isOurs?: boolean;
+  note?: string;
+}
+
 export const SITE_CONFIG = {
   brand: {
     productName: 'WhatsApp IS',
@@ -51,14 +62,19 @@ export const SITE_CONFIG = {
     canonicalUrl: 'https://ideasintetica.pro/whatsapp-is',
     tagline: 'Tu WhatsApp. Tu infraestructura. Dentro de GoHighLevel.',
     description:
-      'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel sobre tu propia infraestructura. Pago único de $47 USD.',
+      'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel sobre tu propia infraestructura. Precio de lanzamiento $47 USD pago único hasta el 31 de enero de 2027.',
     ogImage: '/whatsapp-is/images/dashboard-real.webp',
   },
 
   pricing: {
     currency: 'USD',
     founderPriceUsd: 47,
-    founderLabel: 'Acceso Fundador',
+    nextPriceUsd: 127,
+    savingsUsd: 80,
+    savingsPercent: 63,
+    priceIncreaseDateIso: '2027-01-31T23:59:59-03:00',
+    priceIncreaseLabel: '31 de enero de 2027',
+    founderLabel: 'Precio de lanzamiento',
     billingType: 'Pago único',
     capacityLimits: {
       defaultSubaccounts: 5,
@@ -72,12 +88,11 @@ export const SITE_CONFIG = {
     checkoutUrl: '',
     previewNoticeTitle: 'Compra directa en revisión final',
     previewNoticeBody:
-      'El acceso Fundador ($47 USD pago único) se activará tras aprobar esta vista previa y conectar la pasarela oficial.',
+      'La licencia vitalicia de WhatsApp IS ($47 USD durante lanzamiento hasta el 31 de enero de 2027; luego $127 USD) se activará al conectar la pasarela oficial.',
   },
 
   /**
-   * Video de demostración.
-   * IMPORTANTE: Enlace PROVISIONAL solo para validar el reproductor en vista previa.
+   * Video de demostración temporalmente oculto hasta incorporar el definitivo.
    */
   demoVideo: {
     enabled: false,
@@ -107,13 +122,13 @@ export const SITE_CONFIG = {
     headlineAccent: 'Tu infraestructura.',
     headlineLine2: 'Dentro de GoHighLevel.',
     subtitle:
-      'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel.',
-    primaryCta: 'Obtener acceso fundador — $47 USD',
+      'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel. Tu WhatsApp. Tu marca. Tus reglas.',
+    primaryCta: 'Obtener licencia por $47 USD',
     secondaryCta: 'Ver el producto',
     trustPills: [
-      'Pago único $47 USD',
-      'Sin mensualidades propias',
-      'Control total de tus conexiones',
+      'Pago único $47 USD (luego $127)',
+      'Ahorras $80 USD (63%)',
+      'Licencia vitalicia',
     ],
   },
 
@@ -169,7 +184,7 @@ export const SITE_CONFIG = {
     eyebrow: 'Despliegue asistido por IA',
     title: 'La IA lo hace posible.',
     subtitle:
-      'Antes necesitabas conocimientos avanzados de programación para construir tu propio sistema. Hoy, nuestro instalador inteligente y tu asistente de IA te guían durante todo el proceso.',
+      'La inteligencia artificial hace posible que tengas tu propio sistema. Hoy, nuestro instalador inteligente y tu asistente de IA te guían durante todo el proceso sin necesidad de programar.',
     assistants: [
       {
         id: 'codex',
@@ -270,10 +285,10 @@ export const SITE_CONFIG = {
     },
     {
       id: 'conversation-ai',
-      title: 'Compatibilidad Conversation AI',
-      shortDesc: 'Opera vía canal SMS de GHL. Validado en piloto; validación ampliada en curso.',
-      badge: 'Piloto',
-      badgeTone: 'amber',
+      title: 'Conversation AI',
+      shortDesc: 'Automatiza tus conversaciones de WhatsApp con los agentes de inteligencia artificial de GoHighLevel mediante nuestro proveedor del canal SMS de GHL.',
+      badge: 'Disponible',
+      badgeTone: 'emerald',
       variant: 'light',
       icon: 'sparkles',
     },
@@ -305,7 +320,7 @@ export const SITE_CONFIG = {
     {
       id: 'whitelabel',
       title: 'Personalización White Label',
-      shortDesc: 'Tu marca, colores y modo claro/oscuro en el panel y portales de cliente.',
+      shortDesc: 'Tu marca, dominio, colores y modo claro/oscuro desde tu propio panel.',
       variant: 'light',
       icon: 'palette',
     },
@@ -328,23 +343,51 @@ export const SITE_CONFIG = {
   ] satisfies FeatureItem[],
 
   comparison: {
-    eyebrow: 'Diferencial comercial',
-    title: 'Dos formas de conectar WhatsApp a GoHighLevel.',
-    traditionalTitle: 'Aplicaciones tradicionales',
-    traditionalItems: [
-      'Suscripción mensual.',
-      'Pagos recurrentes por utilizar el software.',
-      'Dependencia de un proveedor externo.',
-    ],
-    whatsappIsTitle: 'WhatsApp IS',
-    whatsappIsBadge: 'Pago único · $47 USD',
-    whatsappIsItems: [
-      'Un único pago de $47 USD.',
-      'Infraestructura propia.',
-      'Costos operativos según consumo.',
-      'Instalación asistida por inteligencia artificial.',
-      'Control de tus conexiones.',
-    ],
+    eyebrow: 'Comparativa real de 12 meses',
+    title: '¿Por qué seguir pagando todos los meses por una aplicación que puedes tener como propia?',
+    subtitle: 'Deja de pagar por utilizar una solución que puedes tener como propia.',
+    items: [
+      {
+        name: 'WaGHL',
+        domain: 'waghl.com',
+        initials: 'WG',
+        monthlyUsd: 29,
+        yearlyUsd: 348,
+        billingLabel: '$29 USD/mes',
+        note: 'Plan estándar · 1 subcuenta',
+      },
+      {
+        name: 'GoGHL',
+        domain: 'goghl.ai',
+        initials: 'GG',
+        monthlyUsd: 29,
+        yearlyUsd: 348,
+        billingLabel: '$29 USD/mes',
+        note: '1 a 2 subcuentas · base mensual',
+      },
+      {
+        name: 'Wazzap',
+        domain: 'wazzap.mx',
+        initials: 'WZ',
+        monthlyUsd: 19,
+        yearlyUsd: 228,
+        billingLabel: '$19 USD/mes',
+        note: 'Primera subcuenta · base mensual',
+      },
+      {
+        name: 'WhatsApp IS',
+        domain: 'ideasintetica.pro',
+        initials: 'IS',
+        monthlyUsd: 0,
+        yearlyUsd: 47,
+        billingLabel: '$47 USD único',
+        isOurs: true,
+        note: 'Licencia vitalicia · pago único',
+      },
+    ] satisfies CompetitorBarItem[],
+    disclaimer:
+      'Comparación de facturación mensual estándar para 1 subcuenta (sin descuentos anuales ni promociones temporales), verificada en wazzap.mx, waghl.com y goghl.ai. No representa equivalencia absoluta de prestaciones. En WhatsApp IS, los costos externos de infraestructura dependen del consumo real.',
+    ctaLabel: 'Asegurar mi licencia por $47 USD',
   },
 
   security: {
@@ -379,24 +422,28 @@ export const SITE_CONFIG = {
   },
 
   founderOffer: {
-    eyebrow: 'Oferta Fundador',
-    title: 'Un pago único. Evolución continua.',
+    eyebrow: 'Oferta de lanzamiento · Hasta el 31 de enero de 2027',
+    title: 'El mejor momento para tener tu propio WhatsApp es ahora.',
+    subtitle: 'Hoy puedes conseguir tu licencia por $80 USD menos. Quienes compren durante el lanzamiento conservarán su licencia vitalicia bajo las condiciones adquiridas.',
     priceUsd: 47,
-    ctaLabel: 'Obtener acceso fundador — $47 USD',
+    nextPriceUsd: 127,
+    savingsUsd: 80,
+    savingsPercent: 63,
+    ctaLabel: 'Obtener licencia por $47 USD',
+    priceNote: 'Infraestructura externa (Cloudflare / Railway) según consumo real.',
     communityHighlight:
-      'Como fundador podrás acceder a la comunidad privada y participar activamente en la evolución del producto con sugerencias y mejoras.',
+      'Forma parte de nuestra comunidad fundadora: acceso privado para recibir actualizaciones, resolver dudas y sugerir mejoras en la evolución del producto.',
     included: [
       'Licencia vitalicia de WhatsApp IS y actualizaciones.',
       'Instalador inteligente asistido por IA.',
       'Cinco subcuentas y cinco números base, ampliables según la capacidad del sistema.',
       'Panel integrado directamente en GoHighLevel.',
-      'Personalización White Label.',
+      'Personalización White Label y dominio personalizado.',
       'Constructor de mensajes.',
-      'Automatizaciones y envío a grupos.',
+      'Automatizaciones, Conversation AI y envío a grupos.',
       'Video tutorial de instalación completa.',
       'Acceso a comunidad privada de WhatsApp o Telegram para actualizaciones, sugerencias y resolución de dudas.',
     ],
-    note: 'El pago único cubre la licencia del software. Tus cuentas de GoHighLevel, Cloudflare y Railway se administran directamente a tu nombre según tu consumo.',
   },
 
   faqs: [
@@ -404,6 +451,11 @@ export const SITE_CONFIG = {
       question: '¿Necesito pagar una mensualidad?',
       answer:
         'WhatsApp IS no tiene mensualidades propias. Puedes comenzar utilizando Railway en su plan gratuito y conectar desde uno hasta tres números de WhatsApp, siempre que tu consumo se mantenga dentro de los recursos gratuitos disponibles. Esta capacidad es una estimación de nuestra solución y depende del consumo real, no un límite oficial establecido por Railway.\n\nSi solo necesitas conectar un número y tienes un volumen moderado de mensajes, puedes comenzar sin contratar un plan de pago. Si necesitas mayor capacidad, puedes ampliar tu infraestructura con Railway Hobby, desde $5 USD al mes según consumo, lo que te permite gestionar más números sin contratar una aplicación adicional de $19, $30 o $49 USD mensuales. Cualquier importe adicional se paga directamente a Railway.',
+    },
+    {
+      question: '¿Qué pasa el 31 de enero de 2027 con el precio?',
+      answer:
+        'El precio de lanzamiento de $47 USD subirá a $127 USD el 31 de enero de 2027 (hora de Chile). Quienes compren antes de esa fecha conservarán su licencia vitalicia y las condiciones adquiridas.',
     },
     {
       question: '¿Necesito saber programar para instalarlo?',
@@ -419,11 +471,6 @@ export const SITE_CONFIG = {
       question: '¿Idea Sintética tiene acceso a mis chats o clientes?',
       answer:
         'No. Todas tus sesiones, mensajes y credenciales se almacenan exclusivamente en tu propia cuenta de Cloudflare y Railway.',
-    },
-    {
-      question: '¿Qué pasa si quiero sugerir mejoras o tengo dudas?',
-      answer:
-        'Tendrás acceso a la comunidad privada de WhatsApp o Telegram para recibir actualizaciones, resolver dudas y participar con sugerencias en la evolución de WhatsApp IS.',
     },
   ] satisfies FaqItem[],
 

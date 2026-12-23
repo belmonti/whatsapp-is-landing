@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { SITE_CONFIG } from '../config/site.config';
+import LaunchBanner from '../components/LaunchBanner.astro';
 import Navbar from '../components/Navbar.astro';
 import HeroSection from '../components/HeroSection.astro';
 import DemoVideoSection from '../components/DemoVideoSection.astro';
@@ -14,9 +15,11 @@ import InfrastructureSection from '../components/InfrastructureSection.astro';
 import FounderOfferSection from '../components/FounderOfferSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import FinalCtaFooter from '../components/FinalCtaFooter.astro';
+import MobileStickyCta from '../components/MobileStickyCta.astro';
 ---
 
 <Layout>
+  <LaunchBanner />
   <Navbar />
   <main id="contenido-principal">
     <HeroSection />
@@ -32,4 +35,5 @@ import FinalCtaFooter from '../components/FinalCtaFooter.astro';
     <FaqSection />
     <FinalCtaFooter />
   </main>
+  <MobileStickyCta />
 </Layout>

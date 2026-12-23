@@ -83,9 +83,9 @@ export const SITE_CONFIG = {
   },
 
   checkout: {
-    enabled: false,
-    provider: 'pending' as 'pending' | 'stripe' | 'lemonsqueezy' | 'hotmart' | 'custom_url',
-    checkoutUrl: '',
+    enabled: true,
+    provider: 'custom_url' as 'pending' | 'stripe' | 'lemonsqueezy' | 'hotmart' | 'custom_url',
+    checkoutUrl: 'https://whop.com/checkout/plan_2ooqN6uoJqxZN',
     previewNoticeTitle: 'Compra directa en revisión final',
     previewNoticeBody:
       'La licencia vitalicia de WhatsApp IS ($47 USD durante lanzamiento hasta el 31 de enero de 2027; luego $127 USD) se activará al conectar la pasarela oficial.',

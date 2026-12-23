@@ -102,7 +102,7 @@ const maxYearly = Math.max(...comparison.items.map((i) => i.yearlyUsd));
     <!-- Post-Comparison CTA -->
     <div class="mt-8 text-center">
       <a
-        href="#oferta"
+        href={SITE_CONFIG.checkout.enabled ? SITE_CONFIG.checkout.checkoutUrl : '#oferta'}
         data-checkout-trigger
         class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-4 text-sm font-bold text-[#051923] shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-400 sm:text-base"
       >

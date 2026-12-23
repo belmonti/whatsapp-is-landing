@@ -235,7 +235,7 @@ const iconPaths: Record<FeatureItem['icon'], string> = {
         </p>
       </div>
       <a
-        href="#oferta"
+        href={SITE_CONFIG.checkout.enabled ? SITE_CONFIG.checkout.checkoutUrl : '#oferta'}
         data-checkout-trigger
         class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#071923] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-600"
       >

@@ -1,227 +1,268 @@
 ---
-import { SITE_CONFIG, type FeatureItem } from '../config/site.config';
-
-const iconPaths: Record<FeatureItem['icon'], string> = {
-  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/>',
-  layers: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
-  building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/>',
-  message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-  workflow: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M9 6h3v12H9M12 12h3"/>',
-  sparkles: '<path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9L12 3Z"/>',
-  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
-  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
-  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-  palette: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2Z"/>',
-  activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
-  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-};
+import { SITE_CONFIG } from '../config/site.config';
 ---
 
 <section id="caracteristicas" class="bg-white py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" data-reveal>
     <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-      <div class="max-w-xl">
-        <span class="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700">
-          Características principales
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700">
+          Capacidades interactivas
         </span>
         <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-[#071923] sm:text-4xl">
-          Diseñado para agencias. Sin relleno.
+          Pruébalo por dentro antes de instalar.
         </h2>
       </div>
-      <div class="flex flex-wrap gap-2 font-mono text-[10px]">
-        <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700">Disponible</span>
-        <span class="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 font-semibold text-amber-700">RC local</span>
-      </div>
+      <span class="inline-flex w-fit rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[10px] font-medium text-slate-500">
+        Demostraciones ilustrativas · Funciones reales
+      </span>
     </div>
 
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Featured White Label & Independence Spotlight -->
-      <article class="sm:col-span-2 lg:col-span-4 overflow-hidden rounded-3xl border border-emerald-200/90 bg-gradient-to-br from-[#051F24] via-[#073035] to-[#08223A] p-6 text-white shadow-2xl shadow-emerald-950/20 sm:p-8 lg:p-10">
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
+      <!-- 1. Featured Interactive White Label Showcase (12 cols) -->
+      <article class="md:col-span-2 lg:col-span-12 overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-[#051F24] via-[#073035] to-[#08223A] p-6 text-white shadow-xl sm:p-8 lg:p-10">
         <div class="grid items-center gap-8 lg:grid-cols-12">
-          <!-- Left Copy + Clear Dashboard vs IA Split -->
           <div class="lg:col-span-6">
-            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-              Protagonismo total · White Label
+            <span class="inline-flex rounded-full border border-emerald-400/35 bg-emerald-400/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+              100% marca blanca · Demostración interactiva
             </span>
-
-            <h3 class="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <h3 class="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
               100% marca blanca. <span class="text-emerald-400">100% independiente.</span>
             </h3>
             <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-300">
-              No contratas otra plataforma de WhatsApp: adquieres una solución que puedes personalizar, administrar y ofrecer bajo tu propia identidad comercial.
+              Personaliza WhatsApp IS y conviértelo en tu propia solución tecnológica. Haz clic en una identidad para previsualizar el cambio en vivo.
             </p>
 
+            <!-- Brand Switcher Buttons -->
+            <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Cambiar marca de ejemplo">
+              <button type="button" data-wl-brand="nova" class="rounded-full border border-emerald-400/60 bg-emerald-400/20 px-3.5 py-1.5 text-xs font-semibold text-white transition">
+                Clínica Nova
+              </button>
+              <button type="button" data-wl-brand="impulso" class="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10">
+                Impulso CRM
+              </button>
+              <button type="button" data-wl-brand="atlas" class="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10">
+                Atlas Agency
+              </button>
+            </div>
+
             <div class="mt-6 grid gap-3 sm:grid-cols-2">
-              <!-- Configurable from Dashboard -->
-              <div class="rounded-2xl border border-white/12 bg-white/[0.06] p-4 backdrop-blur-sm">
-                <span class="inline-flex rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
-                  Desde el Dashboard
-                </span>
-                <ul class="mt-3 space-y-2 text-xs text-slate-200">
-                  <li class="flex items-center gap-2">
-                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                    Nombre de tu aplicación
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                    Logo e identidad visual
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                    Colores corporativos
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                    Dominio personalizado
-                  </li>
+              <div class="rounded-2xl border border-white/12 bg-white/[0.06] p-4">
+                <span class="inline-flex rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">Desde el Dashboard</span>
+                <ul class="mt-2.5 space-y-1.5 text-xs text-slate-200">
+                  <li>• Nombre, logo e identidad</li>
+                  <li>• Colores corporativos</li>
+                  <li>• Dominio personalizado</li>
                 </ul>
               </div>
-
-              <!-- Configurable with AI-assisted code -->
-              <div class="rounded-2xl border border-white/12 bg-white/[0.06] p-4 backdrop-blur-sm">
-                <span class="inline-flex rounded-full bg-cyan-400/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-cyan-300">
-                  Con ayuda de tu IA
-                </span>
-                <ul class="mt-3 space-y-2 text-xs text-slate-200">
-                  <li class="flex items-center gap-2">
-                    <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
-                    Funcionalidades adaptables
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
-                    Infra en tus propias cuentas
-                  </li>
+              <div class="rounded-2xl border border-white/12 bg-white/[0.06] p-4">
+                <span class="inline-flex rounded-full bg-cyan-400/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-cyan-300">Con ayuda de tu IA</span>
+                <ul class="mt-2.5 space-y-1.5 text-xs text-slate-200">
+                  <li>• Funcionalidades adaptables</li>
+                  <li>• Infra en tus propias cuentas</li>
                 </ul>
               </div>
             </div>
           </div>
 
-          <!-- Right Visual Composition: Same App, 3 Brand Identities -->
+          <!-- Live Morphing White Label Mini App -->
           <div class="lg:col-span-6">
-            <div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-              {[
-                {
-                  initials: 'CN',
-                  brand: 'Clínica Nova',
-                  domain: 'wa.clinicanova.com',
-                  bar: 'from-emerald-500 to-teal-500',
-                  badge: 'bg-emerald-100 text-emerald-800',
-                  btn: 'bg-emerald-600',
-                  status: 'Conectado',
-                },
-                {
-                  initials: 'IC',
-                  brand: 'Impulso CRM',
-                  domain: 'chat.impulsocrm.io',
-                  bar: 'from-blue-600 to-indigo-600',
-                  badge: 'bg-blue-100 text-blue-800',
-                  btn: 'bg-blue-600',
-                  status: '5 líneas ON',
-                },
-                {
-                  initials: 'AA',
-                  brand: 'Atlas Agency',
-                  domain: 'app.atlasagency.pro',
-                  bar: 'from-amber-500 to-orange-500',
-                  badge: 'bg-amber-100 text-amber-800',
-                  btn: 'bg-orange-600',
-                  status: 'Marca propia',
-                },
-              ].map((mock) => (
-                <div class="group overflow-hidden rounded-2xl border border-white/20 bg-white text-[#071923] shadow-xl transition duration-300 hover:-translate-y-1">
-                  <div class={`h-2 w-full bg-gradient-to-r ${mock.bar}`}></div>
-                  <div class="p-3.5">
-                    <div class="flex items-center gap-2">
-                      <div class={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${mock.bar} font-mono text-[10px] font-bold text-white`}>
-                        {mock.initials}
-                      </div>
-                      <div class="min-w-0 leading-tight">
-                        <p class="truncate text-xs font-extrabold text-[#071923]">{mock.brand}</p>
-                        <p class="truncate font-mono text-[9px] text-slate-500">{mock.domain}</p>
-                      </div>
+            <div class="mx-auto max-w-md overflow-hidden rounded-2xl border border-white/20 bg-white text-[#071923] shadow-2xl">
+              <div id="wl-top-bar" class="h-2.5 w-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300"></div>
+              <div class="p-5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                  <div class="flex items-center gap-3">
+                    <div id="wl-avatar" class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 font-mono text-xs font-extrabold text-white transition-all duration-300">
+                      CN
                     </div>
-
-                    <div class="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5">
-                      <div class="flex items-center justify-between">
-                        <span class="h-1.5 w-10 rounded-full bg-slate-300"></span>
-                        <span class={`rounded px-1.5 py-0.5 font-mono text-[8px] font-bold ${mock.badge}`}>
-                          {mock.status}
-                        </span>
-                      </div>
-                      <div class="h-1.5 w-16 rounded-full bg-slate-200"></div>
-                      <div class={`mt-2 h-5 w-full rounded-md ${mock.btn} opacity-90`}></div>
+                    <div>
+                      <p id="wl-name" class="text-sm font-extrabold text-[#071923]">Clínica Nova</p>
+                      <p id="wl-domain" class="font-mono text-[11px] text-slate-500">wa.clinicanova.com</p>
                     </div>
                   </div>
+                  <span id="wl-status" class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800 transition-all duration-300">
+                    Conectado
+                  </span>
                 </div>
-              ))}
+
+                <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+                  <div class="rounded-xl bg-slate-50 p-3">
+                    <span class="block text-[10px] text-slate-500">Líneas activas</span>
+                    <span class="mt-0.5 block font-mono text-base font-extrabold text-[#071923]">5 / 5</span>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 p-3">
+                    <span class="block text-[10px] text-slate-500">Motor</span>
+                    <span class="mt-0.5 block font-mono text-base font-extrabold text-[#071923]">QR BYOC</span>
+                  </div>
+                </div>
+
+                <div id="wl-cta" class="mt-4 rounded-xl bg-emerald-600 py-2.5 text-center text-xs font-bold text-white transition-all duration-300">
+                  Vincular nuevo número
+                </div>
+              </div>
             </div>
-            <p class="mt-3 text-center font-mono text-[10px] text-slate-400">
-              Una misma plataforma adaptada a distintas identidades comerciales (ejemplos ilustrativos).
+            <p class="mt-2.5 text-center font-mono text-[10px] text-slate-400">
+              Demostración ilustrativa · La misma app bajo distintas marcas.
             </p>
           </div>
         </div>
       </article>
 
-      {SITE_CONFIG.features.map((feature) => {
-        const isHeroDark = feature.variant === 'hero-dark';
-        const isAccentTeal = feature.variant === 'accent-teal';
-        const isWide = isHeroDark || isAccentTeal || feature.variant === 'wide-light';
+      <!-- 2. Interactive QR Scan Card (6 cols) -->
+      <article class="card-light flex flex-col justify-between rounded-3xl p-6 lg:col-span-6">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">Disponible</span>
+            <h3 class="mt-3 text-lg font-extrabold text-[#071923]">Conexión mediante código QR</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              Vincula tus líneas y entrega accesos privados con PIN para tus clientes.
+            </p>
+          </div>
+          <button type="button" id="demo-qr-toggle" class="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[10px] font-bold text-[#071923] transition hover:border-emerald-400 hover:bg-emerald-50">
+            Simular escaneo
+          </button>
+        </div>
 
-        const cardCls = isHeroDark
-          ? 'bg-gradient-to-br from-[#052624] to-[#083B37] text-white border border-emerald-400/20 shadow-xl shadow-emerald-950/15'
-          : isAccentTeal
-          ? 'bg-gradient-to-br from-teal-600 to-cyan-700 text-white border border-cyan-300/25 shadow-xl shadow-teal-900/15'
-          : 'card-light text-[#071923] hover:border-emerald-300 hover:shadow-lg';
+        <div class="mt-5 flex items-center gap-5 rounded-2xl border border-slate-100 bg-slate-50 p-4">
+          <div class="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-2">
+            <svg viewBox="0 0 100 100" class="h-full w-full text-[#071923]" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="7" />
+              <rect x="14" y="14" width="10" height="10" />
+              <rect x="68" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="7" />
+              <rect x="76" y="14" width="10" height="10" />
+              <rect x="6" y="68" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="7" />
+              <rect x="14" y="76" width="10" height="10" />
+              <rect x="44" y="44" width="14" height="14" rx="2" fill="#10B981" />
+              <rect x="68" y="48" width="12" height="12" />
+              <rect x="48" y="70" width="12" height="12" />
+              <rect x="72" y="72" width="14" height="14" />
+            </svg>
+            <div id="demo-qr-line" class="qr-scanline pointer-events-none absolute inset-x-0 top-1 h-0.5 bg-emerald-500 shadow-[0_0_8px_#10b981]"></div>
+          </div>
+          <div class="min-w-0">
+            <span id="demo-qr-badge" class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-800">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-500 subtle-pulse"></span>
+              Esperando escaneo
+            </span>
+            <p id="demo-qr-note" class="mt-2 text-xs text-slate-600">
+              Pulsa «Simular escaneo» para ver la transición al estado conectado.
+            </p>
+          </div>
+        </div>
+      </article>
 
-        const iconCls = isHeroDark || isAccentTeal
-          ? 'bg-white/15 text-emerald-200 border-white/20'
-          : 'bg-emerald-50 text-emerald-700 border-emerald-100';
+      <!-- 3. Interactive Multi-line Card (6 cols) -->
+      <article class="card-light flex flex-col justify-between rounded-3xl p-6 lg:col-span-6">
+        <div>
+          <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">5 líneas base</span>
+          <h3 class="mt-3 text-lg font-extrabold text-[#071923]">Múltiples líneas y subcuentas</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">
+            Cinco números base incluidos, ampliables según la capacidad de tu infraestructura.
+          </p>
+        </div>
 
-        const badgeCls = isHeroDark || isAccentTeal
-          ? 'bg-white/15 text-white border-white/25'
-          : feature.badgeTone === 'amber'
-          ? 'bg-amber-50 text-amber-700 border-amber-200'
-          : feature.badgeTone === 'teal'
-          ? 'bg-cyan-50 text-cyan-700 border-cyan-200'
-          : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        <div class="mt-5 rounded-2xl border border-slate-100 bg-slate-50 p-4">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Selector de líneas demo">
+            {[
+              { id: 'WA1', label: 'Agencia' },
+              { id: 'WA2', label: 'Ventas' },
+              { id: 'WA3', label: 'Soporte' },
+              { id: 'WA4', label: 'Clínica' },
+              { id: 'WA5', label: 'Grupos' },
+            ].map((line, i) => (
+              <button
+                type="button"
+                data-line-chip={line.id}
+                data-line-label={line.label}
+                class={i === 0
+                  ? 'rounded-lg bg-[#071923] px-3 py-1.5 font-mono text-[11px] font-bold text-white transition'
+                  : 'rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-600 transition hover:border-emerald-300'}
+              >
+                #{line.id}
+              </button>
+            ))}
+          </div>
+          <div class="mt-3 flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 font-mono text-[11px]">
+            <span id="demo-line-title" class="font-bold text-[#071923]">#WA1 · Subcuenta Agencia</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-700">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              CONNECTED
+            </span>
+          </div>
+        </div>
+      </article>
 
-        const descCls = isHeroDark || isAccentTeal ? 'text-emerald-50/90' : 'text-slate-600';
+      <!-- 4. Conversation AI Card (4 cols) -->
+      <article class="card-light flex flex-col justify-between rounded-3xl p-6 lg:col-span-4">
+        <div>
+          <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">Disponible</span>
+          <h3 class="mt-3 text-lg font-extrabold text-[#071923]">Conversation AI</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">
+            Automatiza tus conversaciones de WhatsApp con los agentes de IA de GoHighLevel vía canal SMS.
+          </p>
+        </div>
 
-        return (
-          <article class={`flex flex-col justify-between rounded-2xl p-6 transition duration-300 hover:-translate-y-0.5 ${cardCls} ${isWide ? 'sm:col-span-2' : ''}`}>
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <div class={`flex h-11 w-11 items-center justify-center rounded-xl border ${iconCls}`}>
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconPaths[feature.icon]} />
-                </div>
-                {feature.badge && (
-                  <span class={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${badgeCls}`}>
-                    {feature.badge}
-                  </span>
-                )}
-              </div>
+        <div class="mt-5 space-y-2 rounded-2xl border border-slate-100 bg-slate-50 p-3.5 text-[11px]">
+          <div class="max-w-[85%] rounded-xl rounded-tl-none border border-slate-200 bg-white px-3 py-2 text-slate-700">
+            ¿Tienen hora para mañana?
+          </div>
+          <div class="ml-auto max-w-[90%] rounded-xl rounded-tr-none bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-2 text-white">
+            ¡Sí! Tengo disponible 10:30 y 16:00. ¿Cuál prefieres?
+            <span class="mt-0.5 block text-right font-mono text-[9px] text-emerald-100">GHL AI · automático</span>
+          </div>
+        </div>
+      </article>
 
-              <h3 class="mt-4 text-base font-bold tracking-tight">{feature.title}</h3>
-              <p class={`mt-1.5 text-xs leading-relaxed sm:text-[13px] ${descCls}`}>{feature.shortDesc}</p>
+      <!-- 5. Interactive Message Builder Card (4 cols) -->
+      <article class="card-light flex flex-col justify-between rounded-3xl p-6 lg:col-span-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-800">#poll · exp.</span>
+            <h3 class="mt-3 text-lg font-extrabold text-[#071923]">Constructor de mensajes</h3>
+          </div>
+        </div>
+
+        <div class="mt-3 flex gap-1.5">
+          <button type="button" data-msg-tab="poll" class="rounded-md bg-[#071923] px-2.5 py-1 font-mono text-[10px] font-bold text-white">Encuesta</button>
+          <button type="button" data-msg-tab="btn" class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-600">Botones 1:1</button>
+        </div>
+
+        <div class="mt-3 rounded-2xl border border-slate-100 bg-slate-50 p-3.5 text-xs">
+          <div id="demo-msg-poll" class="space-y-1.5">
+            <p class="font-bold text-[#071923]">¿Horario ideal?</p>
+            <div class="flex justify-between rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-800">
+              <span>10:00 AM</span><span>✓</span>
             </div>
+            <div class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] text-slate-600">16:00 PM</div>
+          </div>
+          <div id="demo-msg-btn" class="hidden space-y-1.5">
+            <p class="font-bold text-[#071923]">Confirmar cita</p>
+            <div class="rounded-lg bg-teal-600 py-1.5 text-center text-[11px] font-bold text-white">Confirmar asistencia</div>
+            <div class="rounded-lg border border-slate-200 bg-white py-1.5 text-center text-[11px] font-semibold text-slate-600">Reprogramar</div>
+          </div>
+        </div>
+      </article>
 
-            {isHeroDark && (
-              <div class="mt-5 flex items-center justify-between rounded-xl border border-white/15 bg-black/25 px-4 py-2.5 font-mono text-[11px] text-emerald-200">
-                <span>Vinculación privada por cliente</span>
-                <span class="font-semibold text-white">PIN protegido ✓</span>
-              </div>
-            )}
+      <!-- 6. Interactive Groups Card (4 cols) -->
+      <article class="card-light flex flex-col justify-between rounded-3xl p-6 lg:col-span-4">
+        <div>
+          <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">Send SMS</span>
+          <h3 class="mt-3 text-lg font-extrabold text-[#071923]">Grupos WhatsApp</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">
+            Autoriza dónde publicar y envía anuncios sin llenar tu bandeja 1:1.
+          </p>
+        </div>
 
-            {isAccentTeal && (
-              <div class="mt-5 grid grid-cols-3 gap-2 font-mono text-[10px]">
-                <div class="rounded-lg border border-white/20 bg-white/10 px-2.5 py-2 text-center font-semibold text-white">Líneas ON</div>
-                <div class="rounded-lg border border-white/20 bg-white/10 px-2.5 py-2 text-center font-semibold text-white">Sync &lt;1s</div>
-                <div class="rounded-lg border border-white/20 bg-white/10 px-2.5 py-2 text-center font-semibold text-white">Alertas 5m</div>
-              </div>
-            )}
-          </article>
-        );
-      })}
+        <div class="mt-5 flex items-center justify-between gap-2 rounded-2xl border border-slate-100 bg-slate-50 p-3.5">
+          <div>
+            <p class="text-xs font-bold text-[#071923]">Grupo Alumnos</p>
+            <p id="demo-group-state" class="font-mono text-[10px] text-slate-500">Pendiente de autorizar</p>
+          </div>
+          <button type="button" id="demo-group-btn" class="rounded-lg bg-[#071923] px-3 py-1.5 font-mono text-[10px] font-bold text-white transition hover:bg-emerald-600">
+            Autorizar
+          </button>
+        </div>
+      </article>
     </div>
 
     <!-- Post-Features CTA -->
@@ -237,13 +278,121 @@ const iconPaths: Record<FeatureItem['icon'], string> = {
       <a
         href={SITE_CONFIG.checkout.enabled ? SITE_CONFIG.checkout.checkoutUrl : '#oferta'}
         data-checkout-trigger
-        class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#071923] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-600"
+        class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#071923] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-600"
       >
         <span>Obtener acceso vitalicio — ${SITE_CONFIG.pricing.founderPriceUsd} USD</span>
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
+        <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    // 1. White Label live switcher
+    const brands = {
+      nova: { initials: 'CN', name: 'Clínica Nova', domain: 'wa.clinicanova.com', bar: 'from-emerald-500 to-teal-500', btn: 'bg-emerald-600', status: 'bg-emerald-100 text-emerald-800', label: 'Conectado' },
+      impulso: { initials: 'IC', name: 'Impulso CRM', domain: 'chat.impulsocrm.io', bar: 'from-blue-600 to-indigo-600', btn: 'bg-blue-600', status: 'bg-blue-100 text-blue-800', label: '5 líneas ON' },
+      atlas: { initials: 'AA', name: 'Atlas Agency', domain: 'app.atlasagency.pro', bar: 'from-teal-500 to-cyan-600', btn: 'bg-cyan-700', status: 'bg-cyan-100 text-cyan-800', label: 'Marca propia' },
+    };
+    const wlBtns = document.querySelectorAll('[data-wl-brand]');
+    wlBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-wl-brand');
+        const b = brands[key];
+        if (!b) return;
+        wlBtns.forEach((x) => {
+          const on = x.getAttribute('data-wl-brand') === key;
+          x.className = on
+            ? 'rounded-full border border-emerald-400/60 bg-emerald-400/20 px-3.5 py-1.5 text-xs font-semibold text-white transition'
+            : 'rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10';
+        });
+        const bar = document.getElementById('wl-top-bar');
+        const av = document.getElementById('wl-avatar');
+        const name = document.getElementById('wl-name');
+        const dom = document.getElementById('wl-domain');
+        const st = document.getElementById('wl-status');
+        const cta = document.getElementById('wl-cta');
+        if (bar) bar.className = `h-2.5 w-full bg-gradient-to-r ${b.bar} transition-all duration-300`;
+        if (av) { av.className = `flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${b.bar} font-mono text-xs font-extrabold text-white transition-all duration-300`; av.textContent = b.initials; }
+        if (name) name.textContent = b.name;
+        if (dom) dom.textContent = b.domain;
+        if (st) { st.className = `rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold transition-all duration-300 ${b.status}`; st.textContent = b.label; }
+        if (cta) cta.className = `mt-4 rounded-xl py-2.5 text-center text-xs font-bold text-white transition-all duration-300 ${b.btn}`;
+      });
+    });
+
+    // 2. QR scan toggle
+    const qrBtn = document.getElementById('demo-qr-toggle');
+    const qrBadge = document.getElementById('demo-qr-badge');
+    const qrNote = document.getElementById('demo-qr-note');
+    const qrLine = document.getElementById('demo-qr-line');
+    let qrConnected = false;
+    qrBtn?.addEventListener('click', () => {
+      qrConnected = !qrConnected;
+      if (qrConnected) {
+        qrBtn.textContent = 'Reiniciar demo';
+        if (qrBadge) { qrBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800'; qrBadge.textContent = 'CONNECTED ✓'; }
+        if (qrNote) qrNote.textContent = 'Sesión vinculada y sincronizada en GoHighLevel.';
+        qrLine?.classList.add('hidden');
+      } else {
+        qrBtn.textContent = 'Simular escaneo';
+        if (qrBadge) { qrBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-800'; qrBadge.textContent = 'Esperando escaneo'; }
+        if (qrNote) qrNote.textContent = 'Pulsa «Simular escaneo» para ver la transición al estado conectado.';
+        qrLine?.classList.remove('hidden');
+      }
+    });
+
+    // 3. Multi-line selector
+    const lineBtns = document.querySelectorAll('[data-line-chip]');
+    const lineTitle = document.getElementById('demo-line-title');
+    lineBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-line-chip');
+        const label = btn.getAttribute('data-line-label');
+        lineBtns.forEach((b) => {
+          const on = b.getAttribute('data-line-chip') === id;
+          b.className = on
+            ? 'rounded-lg bg-[#071923] px-3 py-1.5 font-mono text-[11px] font-bold text-white transition'
+            : 'rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-600 transition hover:border-emerald-300';
+        });
+        if (lineTitle) lineTitle.textContent = `#${id} · Subcuenta ${label}`;
+      });
+    });
+
+    // 4. Message builder toggle
+    const msgBtns = document.querySelectorAll('[data-msg-tab]');
+    const msgPoll = document.getElementById('demo-msg-poll');
+    const msgBtn = document.getElementById('demo-msg-btn');
+    msgBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-msg-tab');
+        msgBtns.forEach((b) => {
+          const on = b.getAttribute('data-msg-tab') === mode;
+          b.className = on
+            ? 'rounded-md bg-[#071923] px-2.5 py-1 font-mono text-[10px] font-bold text-white'
+            : 'rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-600';
+        });
+        msgPoll?.classList.toggle('hidden', mode !== 'poll');
+        msgBtn?.classList.toggle('hidden', mode !== 'btn');
+      });
+    });
+
+    // 5. Group authorization toggle
+    const grpBtn = document.getElementById('demo-group-btn');
+    const grpState = document.getElementById('demo-group-state');
+    let grpAuth = false;
+    grpBtn?.addEventListener('click', () => {
+      grpAuth = !grpAuth;
+      if (grpAuth) {
+        grpBtn.textContent = 'Vinculado ✓';
+        grpBtn.className = 'rounded-lg bg-emerald-600 px-3 py-1.5 font-mono text-[10px] font-bold text-white transition';
+        if (grpState) grpState.textContent = 'Autorizado · Send SMS activo';
+      } else {
+        grpBtn.textContent = 'Autorizar';
+        grpBtn.className = 'rounded-lg bg-[#071923] px-3 py-1.5 font-mono text-[10px] font-bold text-white transition hover:bg-emerald-600';
+        if (grpState) grpState.textContent = 'Pendiente de autorizar';
+      }
+    });
+  })();
+</script>

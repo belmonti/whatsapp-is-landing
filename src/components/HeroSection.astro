@@ -3,17 +3,49 @@ import { SITE_CONFIG } from '../config/site.config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section class="hero-gradient relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24">
-  <div class="bg-dot-light pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+<section class="bg-tech-grid-light relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24">
+  <!-- Subtle radial fade softening grid edges like a premium SaaS stage -->
+  <div
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(60% 55% at 50% 25%, rgba(16, 185, 129, 0.08) 0%, rgba(255, 255, 255, 0) 65%), linear-gradient(180deg, rgba(255,255,255,0) 65%, #ffffff 100%);"
+    aria-hidden="true"
+  ></div>
 
   <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <!-- Top Centered Hero Copy -->
+    <!-- Floating Integration Tiles (Desktop only, non-distracting) -->
+    <div class="float-tile-a integration-tile pointer-events-none absolute left-4 top-8 hidden h-14 w-14 items-center justify-center rounded-2xl p-2.5 lg:flex" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="h-7 w-7 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.65-1.18A9 9 0 1 0 12 3Z" />
+        <path d="M8.5 12h2l1.2-2.5 1.8 5 1.2-2.5h1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="float-tile-b integration-tile pointer-events-none absolute left-14 top-40 hidden h-12 w-12 items-center justify-center rounded-2xl p-2 lg:flex" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="h-6 w-6 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.9">
+        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+      </svg>
+    </div>
+
+    <div class="float-tile-b integration-tile pointer-events-none absolute right-6 top-10 hidden h-14 w-14 items-center justify-center rounded-2xl p-2.5 lg:flex" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="h-7 w-7 text-cyan-600" fill="none" stroke="currentColor" stroke-width="1.9">
+        <rect x="4" y="4" width="16" height="6" rx="2" />
+        <rect x="4" y="14" width="16" height="6" rx="2" />
+        <path d="M8 7h.01M8 17h.01" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div class="float-tile-a integration-tile pointer-events-none absolute right-16 top-44 hidden h-12 w-12 items-center justify-center rounded-2xl p-2 lg:flex" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="1.9">
+        <path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9L12 3Z" />
+      </svg>
+    </div>
+
+    <!-- Centered Editorial Hero Copy with Rotating Keyword -->
     <div class="mx-auto max-w-4xl text-center">
-      <!-- GoHighLevel Direct Integration Badge (official logo) -->
-      <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-200/90 bg-white px-4 py-2 shadow-sm">
-        <span class="text-xs font-semibold tracking-tight text-slate-600">
-          Integración directa con
-        </span>
+      <!-- Official GoHighLevel Badge -->
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white px-4 py-1.5 shadow-sm">
+        <span class="h-2 w-2 rounded-full bg-emerald-500 subtle-pulse"></span>
+        <span class="text-xs font-semibold text-slate-600">Integración directa con</span>
         <img
           src={`${base}/images/highlevel-logo.webp`}
           alt="HighLevel"
@@ -25,24 +57,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         />
       </div>
 
-      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-[#071923] sm:text-5xl lg:text-[4rem] lg:leading-[1.04]">
-        {SITE_CONFIG.hero.headlineLine1}{' '}
-        <span class="bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-600 bg-clip-text text-transparent whitespace-nowrap">
-          {SITE_CONFIG.hero.headlineAccent}
-        </span>
+      <h1 class="mt-7 text-4xl font-extrabold tracking-tight text-[#071923] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.03]">
+        Tu WhatsApp.
         <br />
-        {SITE_CONFIG.hero.headlineLine2}
+        <span class="text-slate-400 font-semibold">Dentro de GHL, con</span>{' '}
+        <span
+          id="hero-rotating-word"
+          class="font-editorial inline-block italic font-normal bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-600 bg-clip-text text-transparent pr-1"
+          data-words='["tu infraestructura.","tu propia marca.","control absoluto.","cero mensualidades."]'
+        >
+          tu infraestructura.
+        </span>
       </h1>
 
-      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-        {SITE_CONFIG.hero.subtitle}
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+        Conecta tus números de WhatsApp mediante QR, automatiza conversaciones con Conversation AI y administra tus conexiones desde GoHighLevel.
       </p>
 
       <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <a
           href={SITE_CONFIG.checkout.enabled ? SITE_CONFIG.checkout.checkoutUrl : '#oferta'}
           data-checkout-trigger
-          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 transition hover:-translate-y-0.5 hover:from-emerald-500 hover:to-teal-500 sm:w-auto sm:text-[15px]"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 transition hover:-translate-y-0.5 hover:from-emerald-500 hover:to-teal-500 sm:w-auto sm:text-[15px]"
         >
           <span>{SITE_CONFIG.hero.primaryCta}</span>
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -51,83 +87,54 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </a>
 
         <a
-          href={SITE_CONFIG.demoVideo.enabled ? '#demo-video' : '#producto-real'}
-          class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-4 text-sm font-semibold text-[#071923] shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50/60 sm:w-auto sm:text-[15px]"
+          href="#workflows-demo"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-4 text-sm font-semibold text-[#071923] shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/50 sm:w-auto sm:text-[15px]"
         >
-          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
-            <svg class="ml-0.5 h-3 w-3" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </span>
-          <span>{SITE_CONFIG.hero.secondaryCta}</span>
+          <span>Ver simulador en vivo</span>
+          <span class="font-mono text-xs text-emerald-600">↓</span>
         </a>
       </div>
 
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-600">
-        {SITE_CONFIG.hero.trustPills.map((pill) => (
-          <span class="inline-flex items-center gap-1.5">
-            <svg class="h-4 w-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <path d="m5 12 5 5L20 7" />
-            </svg>
-            <span>{pill}</span>
-          </span>
-        ))}
-      </div>
+      <p class="mt-4 text-xs font-medium text-slate-500">
+        Pago único de <strong class="text-[#071923]">$47 USD</strong> (luego $127) · Ahorras $80 USD (63%) · Garantía de 30 días
+      </p>
     </div>
 
-    <!-- Real Dashboard Frame with Floating Live Status Badges -->
+    <!-- Elevated Dark-Bezel Real Dashboard Frame -->
     <div class="relative mx-auto mt-12 max-w-5xl sm:mt-14">
-      <!-- Floating Left Pill -->
-      <div class="float-slow absolute -left-16 top-16 z-20 hidden items-center gap-2.5 rounded-2xl border border-emerald-200 bg-white/95 px-3.5 py-2.5 shadow-xl shadow-emerald-900/10 backdrop-blur-md xl:flex">
-        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="m5 12 5 5L20 7" />
-          </svg>
-        </span>
-        <div class="text-left leading-tight">
-          <span class="block text-xs font-bold text-[#071923]">5 líneas base</span>
-          <span class="block font-mono text-[10px] text-emerald-700">Ampliables</span>
-        </div>
-      </div>
+      <div
+        class="pointer-events-none absolute -inset-x-6 bottom-0 top-16 rounded-[2.5rem] opacity-35 blur-3xl"
+        style="background: radial-gradient(50% 60% at 50% 50%, rgba(16, 185, 129, 0.28) 0%, rgba(6, 182, 212, 0.14) 55%, rgba(255,255,255,0) 100%);"
+        aria-hidden="true"
+      ></div>
 
-      <!-- Floating Right Pill -->
-      <div class="float-slow-delay absolute -right-14 bottom-16 z-20 hidden items-center gap-2.5 rounded-2xl border border-cyan-200 bg-white/95 px-3.5 py-2.5 shadow-xl shadow-cyan-900/10 backdrop-blur-md xl:flex">
-        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-          </svg>
-        </span>
-        <div class="text-left leading-tight">
-          <span class="block text-xs font-bold text-[#071923]">Infraestructura propia</span>
-          <span class="block font-mono text-[10px] text-cyan-700">Pago único $47</span>
-        </div>
-      </div>
-
-      <div class="app-frame-light relative overflow-hidden rounded-2xl">
-        <div class="flex items-center justify-between border-b border-white/10 bg-[#071923] px-4 py-2.5 sm:px-5">
-          <div class="flex items-center gap-1.5" aria-hidden="true">
-            <span class="h-2.5 w-2.5 rounded-full bg-rose-400/80"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+      <div class="relative rounded-[24px] bg-[#071923] p-2 shadow-[0_36px_90px_-28px_rgba(5,25,35,0.42)] ring-1 ring-black/10 sm:p-2.5">
+        <div class="overflow-hidden rounded-[16px] bg-white">
+          <div class="flex items-center justify-between border-b border-white/10 bg-[#071923] px-4 py-2.5 sm:px-5">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-400/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+            </div>
+            <span class="font-mono text-[11px] font-medium text-slate-300">
+              WhatsApp IS · Dashboard General
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 subtle-pulse"></span>
+              Producto real
+            </span>
           </div>
-          <span class="font-mono text-[11px] font-medium text-slate-300">
-            WhatsApp IS · Dashboard General
-          </span>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 subtle-pulse"></span>
-            Producto real
-          </span>
-        </div>
 
-        <img
-          src={`${base}/images/dashboard-real.webp`}
-          alt="Dashboard real de WhatsApp IS funcionando dentro de GoHighLevel con datos sensibles ocultos"
-          class="block h-auto w-full bg-white object-cover object-top"
-          width="1336"
-          height="666"
-          loading="eager"
-          decoding="async"
-        />
+          <img
+            src={`${base}/images/dashboard-real.webp`}
+            alt="Dashboard real de WhatsApp IS funcionando dentro de GoHighLevel con datos sensibles ocultos"
+            class="block h-auto w-full bg-white object-cover object-top"
+            width="1336"
+            height="666"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
       </div>
 
       <p class="mt-3 text-center font-mono text-[11px] text-slate-500">
@@ -136,3 +143,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    const el = document.getElementById('hero-rotating-word');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let words = [];
+    try { words = JSON.parse(el.getAttribute('data-words') || '[]'); } catch { return; }
+    if (words.length < 2) return;
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % words.length;
+      el.classList.remove('word-enter');
+      void el.offsetWidth;
+      el.textContent = words[i];
+      el.classList.add('word-enter');
+    }, 2800);
+  })();
+</script>

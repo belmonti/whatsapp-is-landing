@@ -52,7 +52,7 @@ export const SITE_CONFIG = {
     tagline: 'Tu WhatsApp. Tu infraestructura. Dentro de GoHighLevel.',
     description:
       'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel sobre tu propia infraestructura. Pago único de $47 USD.',
-    ogImage: '/images/dashboard-real.webp',
+    ogImage: '/whatsapp/images/dashboard-real.webp',
   },
 
   pricing: {

@@ -9,18 +9,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <!-- Top Centered Hero Copy -->
     <div class="mx-auto max-w-4xl text-center">
-      <!-- GoHighLevel Direct Integration Badge -->
-      <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-200/90 bg-white px-4 py-1.5 shadow-sm">
-        <span class="flex h-5 w-5 items-center justify-center rounded-md bg-slate-50 p-0.5 ring-1 ring-slate-200/80" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="h-full w-full" fill="none">
-            <rect x="3" y="13" width="4.5" height="8" rx="1.2" fill="#155EEF" />
-            <rect x="9.75" y="8" width="4.5" height="13" rx="1.2" fill="#F59E0B" />
-            <rect x="16.5" y="3" width="4.5" height="18" rx="1.2" fill="#10B981" />
-          </svg>
+      <!-- GoHighLevel Direct Integration Badge (official logo) -->
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-200/90 bg-white px-4 py-2 shadow-sm">
+        <span class="text-xs font-semibold tracking-tight text-slate-600">
+          Integración directa con
         </span>
-        <span class="text-xs font-semibold tracking-tight text-[#071923]">
-          {SITE_CONFIG.hero.ghlBadge}
-        </span>
+        <img
+          src={`${base}/images/highlevel-logo.webp`}
+          alt="HighLevel"
+          width="370"
+          height="84"
+          class="h-4.5 w-auto object-contain sm:h-5"
+          loading="eager"
+          decoding="async"
+        />
       </div>
 
       <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-[#071923] sm:text-5xl lg:text-[4rem] lg:leading-[1.04]">

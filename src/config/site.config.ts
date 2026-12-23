@@ -459,6 +459,11 @@ export const SITE_CONFIG = {
         'El precio de lanzamiento de $47 USD subirá a $127 USD el 31 de enero de 2027 (hora de Chile). Quienes compren antes de esa fecha conservarán su licencia vitalicia y las condiciones adquiridas.',
     },
     {
+      question: '¿Puedo instalar WhatsApp IS si no soy dueño de una agencia de GoHighLevel?',
+      answer:
+        '¡Por supuesto! WhatsApp IS está diseñado tanto para dueños de agencias como para usuarios de subcuentas.\n\nSi solo tienes acceso a una subcuenta, puedes realizar la instalación de forma independiente. Lo único que necesitarás es solicitar a tu proveedor de GoHighLevel que configure WhatsApp IS como tu proveedor del canal SMS, si no tienes permisos para hacerlo.\n\n¡El resto lo puedes hacer tú mismo con ayuda de la IA y nuestro instalador inteligente!',
+    },
+    {
       question: '¿Necesito saber programar para instalarlo?',
       answer:
         'No. Recibirás un instalador inteligente que realiza de forma casi autónoma las tareas técnicas con ayuda de Antigravity, Codex o Claude Code. Solo debes seguir las instrucciones del asistente, iniciar sesión en tus cuentas y realizar las autorizaciones que te solicite durante el proceso. Además, recibirás un video explicativo de la instalación completa para que puedas seguir el procedimiento paso a paso.',

@@ -123,7 +123,7 @@ export const SITE_CONFIG = {
     headlineLine2: 'Dentro de GoHighLevel.',
     subtitle:
       'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel. Tu WhatsApp. Tu marca. Tus reglas.',
-    primaryCta: 'Obtener licencia por $47 USD',
+    primaryCta: 'Obtener acceso vitalicio — $47 USD',
     secondaryCta: 'Ver el producto',
     trustPills: [
       'Pago único $47 USD (luego $127)',
@@ -387,7 +387,7 @@ export const SITE_CONFIG = {
     ] satisfies CompetitorBarItem[],
     disclaimer:
       'Comparación de facturación mensual estándar para 1 subcuenta (sin descuentos anuales ni promociones temporales), verificada en wazzap.mx, waghl.com y goghl.ai. No representa equivalencia absoluta de prestaciones. En WhatsApp IS, los costos externos de infraestructura dependen del consumo real.',
-    ctaLabel: 'Asegurar mi licencia por $47 USD',
+    ctaLabel: 'Obtener acceso vitalicio — $47 USD',
   },
 
   security: {
@@ -429,7 +429,7 @@ export const SITE_CONFIG = {
     nextPriceUsd: 127,
     savingsUsd: 80,
     savingsPercent: 63,
-    ctaLabel: 'Obtener licencia por $47 USD',
+    ctaLabel: 'Obtener acceso vitalicio — $47 USD',
     priceNote: 'Infraestructura externa (Cloudflare / Railway) según consumo real.',
     communityHighlight:
       'Forma parte de nuestra comunidad fundadora: acceso privado para recibir actualizaciones, resolver dudas y sugerir mejoras en la evolución del producto.',

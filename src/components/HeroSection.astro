@@ -51,7 +51,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </a>
 
         <a
-          href="#demo-video"
+          href={SITE_CONFIG.demoVideo.enabled ? '#demo-video' : '#producto-real'}
           class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-4 text-sm font-semibold text-[#071923] shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50/60 sm:w-auto sm:text-[15px]"
         >
           <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">

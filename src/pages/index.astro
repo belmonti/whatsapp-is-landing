@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site.config';
 import Navbar from '../components/Navbar.astro';
 import HeroSection from '../components/HeroSection.astro';
 import DemoVideoSection from '../components/DemoVideoSection.astro';
@@ -19,7 +20,7 @@ import FinalCtaFooter from '../components/FinalCtaFooter.astro';
   <Navbar />
   <main id="contenido-principal">
     <HeroSection />
-    <DemoVideoSection />
+    {SITE_CONFIG.demoVideo.enabled && <DemoVideoSection />}
     <ProductGallerySection />
     <AiPossibleSection />
     <HowItWorksSection />

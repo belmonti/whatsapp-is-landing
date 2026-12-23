@@ -80,21 +80,19 @@ export const SITE_CONFIG = {
    * IMPORTANTE: Enlace PROVISIONAL solo para validar el reproductor en vista previa.
    */
   demoVideo: {
-    enabled: true,
-    isProvisionalPreview: true,
+    enabled: false,
+    isProvisionalPreview: false,
     provider: 'youtube' as 'mp4' | 'youtube' | 'vimeo' | 'loom',
-    url: 'https://www.youtube.com/watch?v=K0QV6X4Vem8',
+    url: '',
     poster: '/images/video-stage-bg.webp',
     eyebrow: 'Demostración del sistema',
     title: 'Del instalador a tu primer QR en minutos.',
-    placeholderBadge: 'Video provisional de vista previa',
-    placeholderHint:
-      'Este enlace se utiliza temporalmente para probar el reproductor. No corresponde a la demostración definitiva del producto.',
-    durationLabel: 'Vista previa temporal',
+    placeholderBadge: 'Video de demostración próximamente',
+    placeholderHint: 'Espacio preparado para el video oficial del producto.',
+    durationLabel: 'Demo inicial',
   },
 
   navigation: [
-    { label: 'Demo', href: '#demo-video' },
     { label: 'Producto', href: '#producto-real' },
     { label: 'IA', href: '#la-ia-lo-hace-posible' },
     { label: 'Comparativa', href: '#diferencial' },
@@ -111,7 +109,7 @@ export const SITE_CONFIG = {
     subtitle:
       'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel.',
     primaryCta: 'Obtener acceso fundador — $47 USD',
-    secondaryCta: 'Ver demostración',
+    secondaryCta: 'Ver el producto',
     trustPills: [
       'Pago único $47 USD',
       'Sin mensualidades propias',

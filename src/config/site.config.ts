@@ -1,4 +1,5 @@
 export interface FaqItem {
+  id?: string;
   question: string;
   answer: string;
 }
@@ -471,6 +472,12 @@ export const SITE_CONFIG = {
       question: '¿Idea Sintética tiene acceso a mis chats o clientes?',
       answer:
         'No. Todas tus sesiones, mensajes y credenciales se almacenan exclusivamente en tu propia cuenta de Cloudflare y Railway.',
+    },
+    {
+      id: 'faq-garantia',
+      question: '¿Tengo garantía si el sistema no cumple mis expectativas?',
+      answer:
+        'Sí. Tienes 30 días de garantía desde tu compra para instalar, utilizar y evaluar WhatsApp IS.\n\nSi después de probarlo decides que no es lo que necesitas, puedes solicitar la devolución de tu dinero. Solo te pediremos una captura que demuestre que instalaste y probaste el sistema, junto con una breve explicación de tu experiencia.\n\nSi tienes dificultades durante la instalación, podrás solicitar ayuda a través de nuestra comunidad. Si un fallo atribuible al producto impide completar la instalación, también podrás solicitar la devolución.',
     },
   ] satisfies FaqItem[],
 

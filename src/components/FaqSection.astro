@@ -15,7 +15,7 @@ import { SITE_CONFIG } from '../config/site.config';
 
     <div class="mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-6 shadow-sm sm:px-8">
       {SITE_CONFIG.faqs.map((faq, idx) => (
-        <details class="group py-5" open={idx === 0}>
+        <details id={faq.id} class="group scroll-mt-24 py-5" open={idx === 0}>
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#071923] transition hover:text-emerald-700">
             <span>{faq.question}</span>
             <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-emerald-700 transition duration-200 group-open:rotate-45 group-open:border-emerald-300 group-open:bg-emerald-50" aria-hidden="true">
@@ -32,3 +32,24 @@ import { SITE_CONFIG } from '../config/site.config';
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    function openTargetFaq() {
+      const hash = window.location.hash;
+      if (!hash) return;
+      const target = document.querySelector(hash);
+      if (target && target.tagName === 'DETAILS') {
+        target.open = true;
+      }
+    }
+    openTargetFaq();
+    window.addEventListener('hashchange', openTargetFaq);
+    document.querySelectorAll('a[href="#faq-garantia"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const el = document.getElementById('faq-garantia');
+        if (el && el.tagName === 'DETAILS') el.open = true;
+      });
+    });
+  })();
+</script>

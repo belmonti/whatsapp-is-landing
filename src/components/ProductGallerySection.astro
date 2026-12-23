@@ -1,0 +1,102 @@
+---
+import { SITE_CONFIG } from '../config/site.config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const screens = SITE_CONFIG.productScreens;
+---
+
+<section id="producto-real" class="border-t border-white/[0.06] bg-[#080C14] py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" data-reveal>
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+        Capturas reales del producto
+      </p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Así luce WhatsApp IS por dentro.
+      </h2>
+    </div>
+
+    <!-- Clean SaaS Tab Selector -->
+    <div class="mt-8 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Pantallas reales de WhatsApp IS">
+      {screens.map((screen, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-gallery-tab={screen.id}
+          class={idx === 0
+            ? 'rounded-xl border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition sm:text-[13px]'
+            : 'rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:border-white/25 hover:text-white sm:text-[13px]'}
+        >
+          {screen.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- SaaS App Frame displaying active real screenshot -->
+    <div class="app-frame mx-auto mt-6 max-w-5xl overflow-hidden rounded-2xl">
+      <div class="flex items-center justify-between border-b border-white/8 bg-[#090E17]/95 px-4 py-2.5 sm:px-5">
+        <div class="flex items-center gap-1.5" aria-hidden="true">
+          <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+        </div>
+        <span id="gallery-route-label" class="font-mono text-[11px] font-medium text-slate-400">
+          {screens[0].routeLabel}
+        </span>
+        <span class="rounded border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+          Datos ocultos
+        </span>
+      </div>
+
+      {screens.map((screen, idx) => (
+        <div data-gallery-pane={screen.id} class={idx === 0 ? 'block' : 'hidden'}>
+          <img
+            src={`${base}${screen.image}`}
+            alt={screen.alt}
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full bg-white object-cover object-top"
+          />
+          <div class="flex flex-col justify-between gap-2 border-t border-white/8 bg-[#090E17] px-5 py-4 sm:flex-row sm:items-center">
+            <div>
+              <h3 class="text-sm font-bold text-white">{screen.title}</h3>
+              <p class="mt-0.5 text-xs text-slate-400">{screen.caption}</p>
+            </div>
+            <span class="shrink-0 font-mono text-[10px] text-teal-300">Interfaz real · v1.x</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ routeMap: Object.fromEntries(screens.map((s) => [s.id, s.routeLabel])) }}>
+  (function () {
+    const tabs = document.querySelectorAll('[data-gallery-tab]');
+    const panes = document.querySelectorAll('[data-gallery-pane]');
+    const labelEl = document.getElementById('gallery-route-label');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-gallery-tab');
+        if (!target) return;
+
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-gallery-tab') === target;
+          t.setAttribute('aria-selected', String(active));
+          t.className = active
+            ? 'rounded-xl border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition sm:text-[13px]'
+            : 'rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:border-white/25 hover:text-white sm:text-[13px]';
+        });
+
+        panes.forEach((p) => {
+          p.classList.toggle('hidden', p.getAttribute('data-gallery-pane') !== target);
+        });
+
+        if (labelEl && routeMap[target]) {
+          labelEl.textContent = routeMap[target];
+        }
+      });
+    });
+  })();
+</script>

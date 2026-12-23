@@ -1,0 +1,49 @@
+---
+import { SITE_CONFIG } from '../config/site.config';
+const { security } = SITE_CONFIG;
+---
+
+<section id="seguridad" class="border-t border-white/[0.06] bg-[#06090F] py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" data-reveal>
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          {security.eyebrow}
+        </div>
+
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          {security.title}
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          {security.subtitle}
+        </p>
+
+        <div class="mt-6 rounded-xl border border-white/10 bg-[#0A0F18] p-4 text-[11px] leading-relaxed text-slate-400">
+          {security.scopeNote}
+        </div>
+      </div>
+
+      <div class="grid gap-3.5 sm:grid-cols-2 lg:col-span-7">
+        {security.pillars.map((pillar, idx) => (
+          <article class={`surface-card rounded-2xl p-5 transition hover:border-emerald-500/30 ${idx === 4 ? 'sm:col-span-2' : ''}`}>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-sm font-bold text-white">{pillar.title}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-slate-400">{pillar.desc}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

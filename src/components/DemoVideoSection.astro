@@ -50,14 +50,41 @@ const videoSrc = demoVideo.enabled && demoVideo.provider === 'mp4' ? demoVideo.u
             Tu navegador no soporta la reproducción de video HTML5.
           </video>
         ) : demoVideo.enabled && embedUrl ? (
-          <iframe
-            class="h-full w-full"
-            src={embedUrl}
-            title="Demostración de WhatsApp IS"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
+          <div id="demo-video-facade" class="relative flex h-full w-full items-center justify-center overflow-hidden" data-embed-url={embedUrl}>
+            <img
+              src={`${base}${demoVideo.poster}`}
+              alt="Vista previa del reproductor de demostración de WhatsApp IS"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-85"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#06090F]/85 via-[#06090F]/25 to-[#06090F]/45" aria-hidden="true"></div>
+
+            <button
+              type="button"
+              id="demo-video-play-btn"
+              aria-label="Reproducir video de demostración"
+              class="group relative z-10 flex flex-col items-center px-6 text-center"
+            >
+              <span class="flex h-20 w-20 items-center justify-center rounded-full border border-emerald-400/50 bg-[#0A111B]/85 text-emerald-300 shadow-2xl shadow-emerald-500/25 backdrop-blur-md transition duration-300 group-hover:scale-105 group-hover:border-emerald-300 group-hover:bg-emerald-500 group-hover:text-slate-950">
+                <svg class="ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+
+              <span class="mt-5 inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-[#06090F]/80 px-3.5 py-1 font-mono text-[11px] font-medium text-amber-300 backdrop-blur-md">
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                {demoVideo.placeholderBadge}
+              </span>
+              <span class="mt-2 max-w-md text-xs text-slate-300 sm:text-sm">
+                {demoVideo.placeholderHint}
+              </span>
+            </button>
+
+            <div class="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/10 bg-[#06090F]/80 px-5 py-3 font-mono text-[11px] text-slate-400 backdrop-blur-md">
+              <span>{demoVideo.durationLabel}</span>
+              <span class="text-slate-500">YouTube · Reemplazo fácil en site.config.ts</span>
+            </div>
+          </div>
         ) : (
           <div class="relative flex h-full w-full items-center justify-center overflow-hidden">
             <img
@@ -66,30 +93,10 @@ const videoSrc = demoVideo.enabled && demoVideo.provider === 'mp4' ? demoVideo.u
               loading="lazy"
               class="absolute inset-0 h-full w-full object-cover opacity-85"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#06090F]/80 via-[#06090F]/30 to-[#06090F]/45" aria-hidden="true"></div>
-
-            <div class="relative z-10 flex flex-col items-center px-6 text-center">
-              <div
-                class="flex h-20 w-20 items-center justify-center rounded-full border border-emerald-400/40 bg-[#0A111B]/80 text-emerald-300 shadow-2xl shadow-emerald-500/20 backdrop-blur-md transition duration-300 hover:scale-105 hover:border-emerald-300/70"
-                aria-label="Espacio reservado para video de demostración"
-              >
-                <svg class="ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-
-              <span class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#06090F]/75 px-3.5 py-1 font-mono text-[11px] font-medium text-emerald-300 backdrop-blur-md">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <div class="relative z-10 text-center">
+              <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#06090F]/75 px-3.5 py-1 font-mono text-[11px] text-emerald-300">
                 {demoVideo.placeholderBadge}
               </span>
-              <p class="mt-2.5 max-w-md text-xs text-slate-300 sm:text-sm">
-                {demoVideo.placeholderHint}
-              </p>
-            </div>
-
-            <div class="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/10 bg-[#06090F]/75 px-5 py-3 font-mono text-[11px] text-slate-400 backdrop-blur-md">
-              <span>{demoVideo.durationLabel}</span>
-              <span class="text-slate-500">MP4 · YouTube · Vimeo · Loom</span>
             </div>
           </div>
         )}
@@ -97,3 +104,23 @@ const videoSrc = demoVideo.enabled && demoVideo.provider === 'mp4' ? demoVideo.u
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    const facade = document.getElementById('demo-video-facade');
+    const playBtn = document.getElementById('demo-video-play-btn');
+    if (!facade || !playBtn) return;
+    playBtn.addEventListener('click', () => {
+      const embedUrl = facade.getAttribute('data-embed-url');
+      if (!embedUrl) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = embedUrl;
+      iframe.title = 'Vista previa de video - WhatsApp IS';
+      iframe.className = 'h-full w-full border-0';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      facade.innerHTML = '';
+      facade.appendChild(iframe);
+    });
+  })();
+</script>

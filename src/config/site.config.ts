@@ -1,24 +1,48 @@
-export interface CompetitorComparisonRow {
-  criterion: string;
-  whatsappIs: string;
-  monthlyQrProviders: string;
-  officialMetaApi: string;
-  evolutionApiManual: string;
-}
-
 export interface FaqItem {
   question: string;
   answer: string;
+}
+
+export interface FeatureItem {
+  id: string;
+  title: string;
+  shortDesc: string;
+  badge?: string;
+  badgeTone?: 'emerald' | 'amber' | 'teal' | 'slate';
+  span?: 'wide' | 'normal';
+  icon:
+    | 'qr'
+    | 'layers'
+    | 'building'
+    | 'message'
+    | 'workflow'
+    | 'sparkles'
+    | 'layout'
+    | 'list'
+    | 'users'
+    | 'palette'
+    | 'activity'
+    | 'wrench';
+}
+
+export interface StepItem {
+  step: string;
+  title: string;
+  caption: string;
+  image: string;
+  alt: string;
 }
 
 export const SITE_CONFIG = {
   brand: {
     productName: 'WhatsApp IS',
     companyName: 'Idea Sintética',
-    domain: 'https://whatsappis.ideasintetica.pro',
-    tagline: 'Tu WhatsApp. Tu infraestructura. Tus reglas.',
+    domain: 'https://ideasintetica.pro',
+    canonicalUrl: 'https://ideasintetica.pro/whatsapp',
+    tagline: 'Tu WhatsApp. Tu infraestructura. Dentro de GoHighLevel.',
     description:
-      'Conecta WhatsApp QR directamente con GoHighLevel sobre tu propio Cloudflare y Railway. Licencia fundador $47 USD pago único, sin mensualidades.',
+      'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel sobre tu propio Cloudflare y Railway. Licencia fundador $47 USD pago único.',
+    ogImage: '/images/byoc-architecture.webp',
   },
 
   pricing: {
@@ -26,17 +50,6 @@ export const SITE_CONFIG = {
     founderPriceUsd: 47,
     founderLabel: 'Acceso Fundador',
     billingType: 'Pago único',
-    defaultCalculator: {
-      subaccounts: 5,
-      whatsappNumbers: 5,
-      competitorMonthlyPerSubaccountUsd: 19,
-      ownInfraMonthlyUsd: 5,
-      presets: [
-        { label: 'LeadConnector ($10 + Meta)', pricePerSubaccount: 10 },
-        { label: 'WaGHL / Wazzap (~$19)', pricePerSubaccount: 19 },
-        { label: 'GoGHL ($29)', pricePerSubaccount: 29 },
-      ],
-    },
     capacityLimits: {
       defaultSubaccounts: 5,
       defaultWhatsappSlots: 5,
@@ -52,172 +65,236 @@ export const SITE_CONFIG = {
     enabled: false,
     provider: 'pending' as 'pending' | 'stripe' | 'lemonsqueezy' | 'hotmart' | 'custom_url',
     checkoutUrl: '',
-    previewNoticeTitle: 'Checkout en revisión previa al lanzamiento',
+    previewNoticeTitle: 'Compra directa en revisión final',
     previewNoticeBody:
-      'La compra directa de la licencia Fundador ($47 USD) se activará tras aprobar esta versión. La integración ya está lista en la configuración central.',
+      'El acceso Fundador ($47 USD pago único) se activará tras aprobar esta vista previa y conectar la pasarela oficial.',
+  },
+
+  /**
+   * Espacio preparado para el video real de demostración.
+   * Cambia `enabled: true` y define `provider` + `url` cuando tengas el video listo.
+   * Soporta: 'mp4' (archivo local o URL directa), 'youtube', 'vimeo' o 'loom'.
+   */
+  demoVideo: {
+    enabled: false,
+    provider: 'mp4' as 'mp4' | 'youtube' | 'vimeo' | 'loom',
+    url: '',
+    poster: '/images/video-stage-bg.webp',
+    eyebrow: 'Demostración del sistema',
+    title: 'Del instalador a tu primer QR en minutos.',
+    placeholderBadge: 'Video de demostración próximamente',
+    placeholderHint: 'Espacio listo para insertar el video oficial sin modificar el diseño.',
+    durationLabel: 'Demo inicial',
   },
 
   navigation: [
-    { label: 'Ahorro', href: '#calculadora' },
-    { label: 'Producto', href: '#producto' },
-    { label: 'Capacidades', href: '#capacidades' },
-    { label: 'Instalación IA', href: '#instalacion-ia' },
-    { label: 'Comparativa', href: '#comparativa' },
-    { label: 'Oferta $47', href: '#oferta-fundador' },
+    { label: 'Demo', href: '#demo-video' },
+    { label: 'Cómo funciona', href: '#como-funciona' },
+    { label: 'Características', href: '#caracteristicas' },
+    { label: 'Infraestructura', href: '#infraestructura' },
+    { label: 'Precio', href: '#oferta' },
+    { label: 'FAQ', href: '#faq' },
   ],
 
   hero: {
-    eyebrow: 'BYOC · GOHIGHLEVEL + WHATSAPP QR',
-    headlineStart: 'Tu WhatsApp.',
+    eyebrow: 'BYOC · GoHighLevel + WhatsApp QR',
+    headlineLine1: 'Tu WhatsApp.',
     headlineAccent: 'Tu infraestructura.',
-    headlineEnd: 'Tus reglas.',
+    headlineLine2: 'Dentro de GoHighLevel.',
     subtitle:
-      'Integra WhatsApp mediante QR directo en GoHighLevel, elimina las mensualidades por subcuenta y despliega todo con ayuda de la IA.',
-    primaryCta: 'Obtener acceso fundador por $47 USD',
-    secondaryCta: 'Calcular tu ahorro',
+      'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel.',
+    primaryCta: 'Obtener acceso fundador — $47 USD',
+    secondaryCta: 'Ver demostración',
     trustPills: [
-      'Pago único de $47 USD',
-      'Sin rentas mensuales por licencia',
-      'Tu propio Cloudflare y Railway',
+      'Pago único $47 USD',
+      'Sin mensualidades de licencia',
+      'Infraestructura 100% tuya',
     ],
   },
 
-  installerSteps: [
-    { step: '01', title: 'Descarga el paquete', text: 'Descomprime el instalador oficial en una carpeta.' },
-    { step: '02', title: 'Abre con tu IA', text: 'Usa Antigravity, Codex o Claude Code y escribe "Instalar WhatsApp IS".' },
-    { step: '03', title: 'Autoriza tus cuentas', text: 'Confirma tus credenciales en Cloudflare, Railway y GHL Marketplace.' },
-    { step: '04', title: 'Escanea tu QR en GHL', text: 'Abre el panel integrado y vincula tus líneas en segundos.' },
-  ],
+  steps: [
+    {
+      step: '01',
+      title: 'Descarga el instalador',
+      caption: 'Paquete oficial listo para ejecutar en tu equipo.',
+      image: '/images/step-1-download.webp',
+      alt: 'Paquete del instalador oficial de WhatsApp IS',
+    },
+    {
+      step: '02',
+      title: 'Instala con ayuda de tu IA',
+      caption: 'Compatible con Antigravity, Codex y Claude Code.',
+      image: '/images/step-2-ai-install.webp',
+      alt: 'Instalación guiada por inteligencia artificial',
+    },
+    {
+      step: '03',
+      title: 'Conecta tu GoHighLevel',
+      caption: 'Autoriza tus cuentas de Cloudflare, Railway y GHL.',
+      image: '/images/step-3-connect-ghl.webp',
+      alt: 'Conexión segura entre infraestructura propia y GoHighLevel',
+    },
+    {
+      step: '04',
+      title: 'Escanea el QR y opera',
+      caption: 'Vincula tus líneas y gestiona todo desde tu panel.',
+      image: '/images/step-4-scan-qr.webp',
+      alt: 'Escaneo de código QR de WhatsApp desde el panel',
+    },
+  ] satisfies StepItem[],
 
-  ecosystem: {
-    cycle: [
-      'Detección de errores',
-      'Diagnóstico',
-      'Reparación segura',
-      'Verificación',
-      'Aprendizaje colectivo',
-      'Nuevas mejoras',
+  features: [
+    {
+      id: 'qr',
+      title: 'Conexión mediante QR',
+      shortDesc: 'Vincula líneas y entrega enlaces privados /connect/:token con PIN.',
+      badge: 'Disponible',
+      badgeTone: 'emerald',
+      span: 'wide',
+      icon: 'qr',
+    },
+    {
+      id: 'multi-line',
+      title: 'Múltiples líneas de WhatsApp',
+      shortDesc: '5 números base incluidos, ampliables hasta 20 según tus recursos.',
+      badge: '5–20 líneas',
+      badgeTone: 'emerald',
+      icon: 'layers',
+    },
+    {
+      id: 'subaccounts',
+      title: 'Administración de subcuentas',
+      shortDesc: 'Aislamiento por cliente con enrutamiento #WA1..#WAN.',
+      icon: 'building',
+    },
+    {
+      id: 'ghl-sync',
+      title: 'Envío y recepción en GHL',
+      shortDesc: 'Chats bidireccionales, audios, imágenes, docs y video en tiempo real.',
+      icon: 'message',
+    },
+    {
+      id: 'workflows',
+      title: 'Automatizaciones con Workflows',
+      shortDesc: 'Dispara mensajes y seguimientos desde el canal nativo de GoHighLevel.',
+      icon: 'workflow',
+    },
+    {
+      id: 'conversation-ai',
+      title: 'Compatibilidad Conversation AI',
+      shortDesc: 'Opera vía canal SMS de GHL. Validado en piloto; validación ampliada en curso.',
+      badge: 'Piloto',
+      badgeTone: 'amber',
+      icon: 'sparkles',
+    },
+    {
+      id: 'builder',
+      title: 'Constructor de mensajes',
+      shortDesc: 'Encuestas (#poll) verificadas. Botones, listas y carruseles 1:1 experimentales.',
+      badge: '#poll · exp.',
+      badgeTone: 'teal',
+      icon: 'list',
+    },
+    {
+      id: 'dashboard',
+      title: 'Dashboard integrado en GHL',
+      shortDesc: 'Supervisa líneas, mensajes, estados y alertas sin salir de GoHighLevel.',
+      badge: 'Nativo',
+      badgeTone: 'emerald',
+      span: 'wide',
+      icon: 'layout',
+    },
+    {
+      id: 'users',
+      title: 'Gestión de usuarios y accesos',
+      shortDesc: 'Roles de Dueño y Empleado con permisos separados por subcuenta.',
+      icon: 'users',
+    },
+    {
+      id: 'whitelabel',
+      title: 'Personalización White Label',
+      shortDesc: 'Tu logo, paleta y modo claro/oscuro en el panel y portales cliente.',
+      icon: 'palette',
+    },
+    {
+      id: 'infra-monitor',
+      title: 'Monitoreo de infraestructura',
+      shortDesc: 'Visualiza consumo de Railway y alertas de desconexión cada 5 min.',
+      span: 'wide',
+      icon: 'activity',
+    },
+    {
+      id: 'installer',
+      title: 'Instalador IA y autorreparación',
+      shortDesc: 'Smart Installer activo. Self-Healing local en estabilización (RC).',
+      badge: 'RC local',
+      badgeTone: 'amber',
+      span: 'wide',
+      icon: 'wrench',
+    },
+  ] satisfies FeatureItem[],
+
+  infrastructure: {
+    eyebrow: 'Tu infraestructura, tu control',
+    title: 'Corre en tus cuentas. Nunca en servidores compartidos.',
+    subtitle:
+      'Cada comprador administra sus conexiones, sus datos y su consumo directo en Cloudflare y Railway.',
+    nodes: [
+      { label: 'GoHighLevel', detail: 'CRM y Workflows', accent: 'slate' as const },
+      { label: 'Cloudflare', detail: 'Workers + D1 (Plan Free amplio)', accent: 'teal' as const },
+      { label: 'Railway', detail: 'Motor 24/7 (Hobby ~$5/mes)', accent: 'emerald' as const },
+      { label: 'WhatsApp', detail: 'Líneas vinculadas por QR', accent: 'emerald' as const },
     ],
-    components: [
-      {
-        name: 'Smart Installer',
-        tag: 'Disponible',
-        status: 'active' as const,
-        description:
-          'Despliega en 7 etapas hacia tus cuentas propias, cifra secretos en tu sistema operativo y verifica cada servicio.',
-      },
-      {
-        name: 'Self-Healing Engine',
-        tag: 'Local en estabilización (RC)',
-        status: 'stabilizing' as const,
-        description:
-          'Diagnostica fallos conocidos con huella anonimizada y aplica recetas locales reversibles. Sin ejecución remota activa.',
-      },
-      {
-        name: 'Intelligence Center',
-        tag: 'Opt-in (desactivado por defecto)',
-        status: 'optin' as const,
-        description:
-          'Si lo autorizas, envía solo códigos técnicos sanitizados para mejorar futuras versiones. Nunca chats ni credenciales.',
-      },
-    ],
+    costNotice:
+      'Costos externos no incluidos: Cloudflare ofrece plan gratuito amplio; Railway ofrece Trial/Free para pruebas (con pausa por inactividad) y plan Hobby desde ~$5 USD/mes para operación continua 24/7 según consumo.',
   },
-
-  comparison: [
-    {
-      criterion: 'Licencia de software',
-      whatsappIs: '$47 USD pago único (vitalicio)',
-      monthlyQrProviders: '$15 – $29 USD / mes por subcuenta',
-      officialMetaApi: '$10 / mes + tarifa Meta por mensaje',
-      evolutionApiManual: 'Open Source ($0), montaje manual',
-    },
-    {
-      criterion: 'Infraestructura y datos',
-      whatsappIs: '100% propia (tu Cloudflare + Railway)',
-      monthlyQrProviders: 'Servidores compartidos del proveedor',
-      officialMetaApi: 'Servidores Meta / LeadConnector',
-      evolutionApiManual: 'VPS propio administrado manualmente',
-    },
-    {
-      criterion: 'Costo extra por subcuenta',
-      whatsappIs: '$0 de licencia (5 base, hasta 20)',
-      monthlyQrProviders: 'Cobro mensual por cada subcuenta',
-      officialMetaApi: '$10 USD / mes por subcuenta',
-      evolutionApiManual: 'Limitado a RAM/CPU del VPS',
-    },
-    {
-      criterion: 'White Label y portal cliente',
-      whatsappIs: 'Panel GHL + /connect/:token + alertas',
-      monthlyQrProviders: 'Parcial o en planes agencia altos',
-      officialMetaApi: 'Estándar LeadConnector',
-      evolutionApiManual: 'Solo con desarrollo propio',
-    },
-    {
-      criterion: 'Instalación y mantenimiento',
-      whatsappIs: 'Instalador guiado por IA + actualizaciones',
-      monthlyQrProviders: 'Gestionado mientras pagues',
-      officialMetaApi: 'Verificación empresarial y plantillas',
-      evolutionApiManual: 'Docker, terminal, n8n y parches',
-    },
-    {
-      criterion: 'Independencia tecnológica',
-      whatsappIs: 'Total: operas sin Idea Sintética',
-      monthlyQrProviders: 'Dependes del proveedor y sus precios',
-      officialMetaApi: 'Sujeto a reglas y costos de Meta',
-      evolutionApiManual: 'Alta, con alta carga técnica',
-    },
-  ] satisfies CompetitorComparisonRow[],
 
   founderOffer: {
+    eyebrow: 'Oferta comercial',
+    title: 'Licencia vitalicia. Pago único.',
     priceUsd: 47,
-    ctaLabel: 'Obtener acceso fundador por $47 USD',
+    ctaLabel: 'Comprar licencia — $47 USD',
     included: [
-      'Licencia vitalicia de WhatsApp IS y actualizaciones incluidas',
-      'Instalador Inteligente para Antigravity, Codex y Claude Code',
-      '5 subcuentas y 5 números WhatsApp base (ampliable hasta 20)',
-      'Panel integrado en GoHighLevel, White Label y portales /connect/:token',
-      'Grupos WhatsApp, constructor interactivo y alertas cada 5 min',
+      'Licencia vitalicia de WhatsApp IS y actualizaciones',
+      'Instalador Inteligente (Antigravity, Codex, Claude Code)',
+      '5 subcuentas y 5 números base (ampliable hasta 20)',
+      'Panel integrado en GHL, White Label y portales /connect/:token',
+      'Grupos, constructor (#poll) y alertas de estado cada 5 min',
     ],
-    externalCostsNote:
-      'La licencia ($47 USD) cubre el software. Tu infraestructura corre en tus cuentas: Cloudflare Workers + D1 cuenta con plan gratuito amplio; Railway ofrece Trial/Free para pruebas (con pausa por inactividad) y plan Hobby desde ~$5 USD/mes para operación continua 24/7 según consumo.',
+    note: 'El pago único cubre el software. Tu cuenta de GoHighLevel, Cloudflare y Railway corren directamente a tu nombre.',
   },
 
   faqs: [
     {
-      question: '¿Qué incluye el pago único de $47 USD y qué corre por mi cuenta?',
+      question: '¿Qué incluye el pago único de $47 USD?',
       answer:
-        'Incluye la licencia vitalicia del software WhatsApp IS, sus actualizaciones y el Instalador Inteligente. Tu cuenta de GoHighLevel, Cloudflare y Railway se contratan directamente a tu nombre sin intermediarios.',
+        'La licencia vitalicia de WhatsApp IS, actualizaciones futuras y el Instalador Inteligente. Sin mensualidades hacia Idea Sintética. GoHighLevel, Cloudflare y Railway se contratan directamente a tu nombre.',
     },
     {
-      question: '¿Railway es gratis para cualquier volumen de uso?',
+      question: '¿La infraestructura es gratuita ilimitada?',
       answer:
-        'No. Cloudflare ofrece un plan gratuito amplio para el enrutador, pero el plan Free de Railway suspende contenedores inactivos. Para operar 24/7 recomendamos el plan Hobby desde ~$5 USD/mes base, escalando según tus sesiones y tráfico.',
+        'No. Cloudflare Workers + D1 cuenta con un plan gratuito amplio, pero el plan Free de Railway pausa contenedores inactivos. Para operar 24/7 recomendamos Railway Hobby desde ~$5 USD/mes base según tu consumo.',
     },
     {
       question: '¿Necesito saber programar para instalarlo?',
       answer:
-        'No. Abres el instalador en Antigravity, Codex o Claude Code y el Centro de Instalación guía el despliegue. Solo inicias sesión y autorizas tus cuentas (Cloudflare, Railway y GHL Marketplace) por seguridad.',
+        'No. Abres el instalador con tu IA (Antigravity, Codex o Claude Code) y sigues el asistente guiado. Solo inicias sesión y autorizas tus cuentas propias.',
     },
     {
-      question: '¿La conexión QR equivale a la API oficial de WhatsApp Business?',
+      question: '¿Es la API oficial de WhatsApp Business?',
       answer:
-        'No. Funciona mediante código QR (dispositivos vinculados), evitando pagos por conversación de Meta, pero sujeto a las condiciones de uso y políticas anti-spam de WhatsApp.',
+        'No. Utiliza conexión mediante código QR (dispositivos vinculados), evitando pagos por conversación de Meta, pero sujeto a las políticas y condiciones de uso de WhatsApp.',
     },
     {
-      question: '¿Es compatible con Conversation AI y mensajes interactivos?',
+      question: '¿Idea Sintética tiene acceso a mis chats o clientes?',
       answer:
-        'Opera sobre el canal SMS de GoHighLevel: Conversation AI está validado en piloto con validación ampliada en curso. En el Constructor, las encuestas (#poll) están verificadas y botones/listas/carruseles en 1:1 dependen de compatibilidad de WhatsApp.',
-    },
-    {
-      question: '¿Idea Sintética tiene acceso a mis chats o los de mis clientes?',
-      answer:
-        'Nunca. Toda tu mensajería y credenciales viven cifradas en tu propia cuenta de Cloudflare y Railway.',
+        'Nunca. Todas tus sesiones, mensajes y credenciales se almacenan exclusivamente en tu propia cuenta de Cloudflare y Railway.',
     },
   ] satisfies FaqItem[],
 
   legal: {
     qrDisclaimer:
-      'Aviso: WhatsApp IS utiliza conexión QR (dispositivos vinculados) y no corresponde a la API oficial de WhatsApp Business; su uso está sujeto a las condiciones y restricciones de WhatsApp.',
+      'Aviso: WhatsApp IS utiliza conexión QR (dispositivos vinculados) y no corresponde a la API oficial de WhatsApp Business; su uso está sujeto a las condiciones y políticas de WhatsApp.',
     trademarkNote:
       'Idea Sintética es independiente de Meta Platforms, Inc., GoHighLevel, Cloudflare y Railway.',
     copyright: `© ${new Date().getFullYear()} Idea Sintética — WhatsApp IS.`,

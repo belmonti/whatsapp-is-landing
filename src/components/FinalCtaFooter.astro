@@ -2,54 +2,54 @@
 import { SITE_CONFIG } from '../config/site.config';
 ---
 
-<section class="bg-[#06090F] py-20 sm:py-24">
-  <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8" data-reveal>
-    <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-      Tu WhatsApp. <span class="font-editorial font-normal italic text-emerald-400">Tu infraestructura.</span> Tus reglas.
+<section class="border-t border-white/[0.06] bg-[#06090F] py-20 sm:py-24">
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8" data-reveal>
+    <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+      Tu WhatsApp. <span class="font-editorial font-normal italic text-emerald-400">Tu infraestructura.</span>
     </h2>
-    <p class="mx-auto mt-4 max-w-xl text-sm text-slate-300 sm:text-base">
-      Instala tu sistema independiente para GoHighLevel con IA y deja atrás las mensualidades por subcuenta.
+    <p class="mx-auto mt-3 max-w-lg text-sm text-slate-400 sm:text-base">
+      Administra tus líneas desde GoHighLevel con una licencia de pago único.
     </p>
 
     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
       <a
-        href="#oferta-fundador"
+        href="#oferta"
         data-checkout-trigger
-        class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-4 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 sm:text-base"
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 sm:text-[15px]"
       >
         <span>{SITE_CONFIG.hero.primaryCta}</span>
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
       </a>
       <a
-        href="#calculadora"
-        class="inline-flex items-center justify-center rounded-xl border border-white/15 px-6 py-4 text-sm font-semibold text-white transition hover:bg-white/5"
+        href="#demo-video"
+        class="inline-flex items-center justify-center rounded-xl border border-white/14 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/5 sm:text-[15px]"
       >
-        Calcular ahorro
+        {SITE_CONFIG.hero.secondaryCta}
       </a>
     </div>
   </div>
 </section>
 
-<footer class="border-t border-white/8 bg-[#05070C] py-10 text-xs text-slate-400">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col justify-between gap-4 border-b border-white/8 pb-6 md:flex-row md:items-center">
+<footer class="border-t border-white/[0.06] bg-[#05070C] py-10 text-xs text-slate-500">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 border-b border-white/[0.06] pb-6 md:flex-row md:items-center">
       <div class="flex items-center gap-2">
         <span class="text-sm font-bold text-white">{SITE_CONFIG.brand.productName}</span>
-        <span class="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
+        <span class="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
           {SITE_CONFIG.brand.companyName}
         </span>
       </div>
 
-      <nav class="flex flex-wrap gap-5">
+      <nav class="flex flex-wrap gap-5" aria-label="Navegación pie de página">
         {SITE_CONFIG.navigation.map((item) => (
           <a href={item.href} class="transition hover:text-white">{item.label}</a>
         ))}
       </nav>
     </div>
 
-    <div class="mt-5 space-y-1.5 text-[11px] leading-relaxed text-slate-500">
+    <div class="mt-5 space-y-1 text-[11px] leading-relaxed text-slate-500">
       <p>{SITE_CONFIG.legal.qrDisclaimer}</p>
       <p>{SITE_CONFIG.legal.trademarkNote} · {SITE_CONFIG.legal.copyright}</p>
     </div>

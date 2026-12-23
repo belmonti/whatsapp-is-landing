@@ -1,122 +1,109 @@
 ---
+import { SITE_CONFIG, type FeatureItem } from '../config/site.config';
+
+const badgeStyles: Record<NonNullable<FeatureItem['badgeTone']>, string> = {
+  emerald: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+  amber: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+  teal: 'border-teal-500/30 bg-teal-500/10 text-teal-300',
+  slate: 'border-white/15 bg-white/5 text-slate-300',
+};
+
+const iconPaths: Record<FeatureItem['icon'], string> = {
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/>',
+  layers: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/>',
+  message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  workflow: '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M9 6h3v12H9M12 12h3"/>',
+  sparkles: '<path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.6L7 20l1.9-5.7L4 10.7l6.1-1.9L12 3Z"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  palette: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2Z"/>',
+  activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+};
 ---
 
-<section id="capacidades" class="border-b border-white/8 bg-[#080D16] py-20 sm:py-28">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-reveal>
-    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-      <div class="max-w-2xl">
+<section id="caracteristicas" class="border-t border-white/[0.06] bg-[#06090F] py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" data-reveal>
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div class="max-w-xl">
         <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
-          03 / Capacidades esenciales
+          Características principales
         </p>
         <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-          Todo lo necesario para operar como agencia, sin relleno.
+          Diseñado para agencias. Sin relleno.
         </h2>
       </div>
       <div class="flex flex-wrap gap-2 font-mono text-[10px]">
-        <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-300">Verificado</span>
-        <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-amber-300">Conversation AI: validación ampliada</span>
+        <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-300">Disponible</span>
+        <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-amber-300">Piloto / RC local</span>
       </div>
     </div>
 
-    <!-- Asymmetric 12-Col Visual Bento (4 rich cards with micro-UIs) -->
-    <div class="mt-10 grid gap-5 lg:grid-cols-12">
-      <!-- Card 1 (7 cols): Multi-número + Multi-subcuenta -->
-      <article class="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-7">
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-white">Multi-número y Multi-subcuenta aislada</h3>
-            <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">Verificado</span>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">
-            Inicia con <strong class="text-white">5 subcuentas y 5 líneas</strong> (ampliables hasta 20 según recursos) con enrutamiento inteligente <code class="text-emerald-300">#WA1..#WAN</code> y roles Dueño/Empleado.
-          </p>
-        </div>
-        <div class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
-          {['#WA1 Propia', '#WA2 Clínica', '#WA3 Ventas', '#WA4 Soporte', '#WA5 Grupos'].map((slot, i) => (
-            <div class={`rounded-xl border px-2.5 py-2 font-mono text-[10px] ${i < 3 ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200' : 'border-white/10 bg-[#06090F] text-slate-300'}`}>
-              <span class="block font-bold">{slot.split(' ')[0]}</span>
-              <span class="text-slate-400">{slot.split(' ')[1]}</span>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {SITE_CONFIG.features.map((feature) => {
+        const isWide = feature.span === 'wide';
+        const tone = feature.badgeTone ?? 'slate';
+        return (
+          <article
+            class={`surface-card group flex flex-col justify-between rounded-2xl p-5 transition duration-300 hover:border-emerald-500/25 ${
+              isWide ? 'sm:col-span-2' : ''
+            }`}
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-emerald-400 transition group-hover:border-emerald-500/35 group-hover:bg-emerald-500/10">
+                  <svg
+                    class="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    set:html={iconPaths[feature.icon]}
+                  />
+                </div>
+                {feature.badge && (
+                  <span class={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${badgeStyles[tone]}`}>
+                    {feature.badge}
+                  </span>
+                )}
+              </div>
+
+              <h3 class="mt-4 text-[15px] font-bold tracking-tight text-white">
+                {feature.title}
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                {feature.shortDesc}
+              </p>
             </div>
-          ))}
-        </div>
-      </article>
 
-      <!-- Card 2 (5 cols): Bidireccional + Workflows + Conversation AI -->
-      <article class="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-5">
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-white">Conversaciones, Workflows &amp; IA</h3>
-            <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-300">Piloto IA</span>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">
-            Mensajería bidireccional en GHL, automatizaciones nativas y compatibilidad prevista con <strong class="text-white">Conversation AI</strong> vía SMS (validada en piloto; validación ampliada en curso).
-          </p>
-        </div>
-        <div class="mt-5 flex items-center justify-between rounded-xl border border-white/10 bg-[#06090F] px-3.5 py-2.5 font-mono text-[11px]">
-          <span class="text-slate-300">Customer Replied</span>
-          <span class="text-emerald-400">→</span>
-          <span class="text-teal-300">Send SMS</span>
-          <span class="text-emerald-400">→</span>
-          <span class="text-emerald-300">WhatsApp QR</span>
-        </div>
-      </article>
+            {feature.id === 'qr' && (
+              <div class="mt-5 flex items-center justify-between rounded-xl border border-white/8 bg-[#06090F]/90 px-3.5 py-2.5 font-mono text-[10px]">
+                <span class="text-slate-400">/connect/:token</span>
+                <span class="text-emerald-300">PIN protegido ✓</span>
+              </div>
+            )}
 
-      <!-- Card 3 (5 cols): White Label + Portal /connect -->
-      <article class="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-5">
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-white">White Label + Enlaces /connect</h3>
-            <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">Verificado</span>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">
-            Tu logo, colores, modo día/nocturno y enlaces privados <code class="text-teal-300">/connect/:token</code> con PIN para que tus clientes escaneen su QR sin ver tu infraestructura.
-          </p>
-        </div>
-        <div class="mt-5 flex items-center justify-between rounded-xl border border-white/10 bg-[#06090F] px-3.5 py-2.5 font-mono text-[11px]">
-          <span class="flex items-center gap-2 text-slate-200">
-            <span class="h-3 w-3 rounded-full bg-emerald-400"></span>
-            <span class="h-3 w-3 rounded-full bg-teal-400"></span>
-            <span class="h-3 w-3 rounded-full bg-blue-500"></span>
-            Tu Marca
-          </span>
-          <span class="text-teal-300">PIN PBKDF2 ✓</span>
-        </div>
-      </article>
-
-      <!-- Card 4 (7 cols): Multimedia + Grupos + Constructor -->
-      <article class="surface-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-7">
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-white">Multimedia, Grupos y Constructor Interactivo</h3>
-            <span class="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 font-mono text-[10px] text-teal-300">#poll verificado · 1:1 según compatibilidad</span>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">
-            Envía audios, imágenes, documentos y videos vía Media Storage, gestiona grupos sin contaminar chats 1:1 y arma encuestas nativas (<code class="text-emerald-300">#poll</code>) o botones/listas 1:1 experimentales.
-          </p>
-        </div>
-        <div class="mt-5 flex flex-wrap gap-2 font-mono text-[11px]">
-          <span class="rounded-lg border border-white/10 bg-[#06090F] px-3 py-1.5 text-slate-200">Imagen ≤ 16 MB</span>
-          <span class="rounded-lg border border-white/10 bg-[#06090F] px-3 py-1.5 text-slate-200">Video ≤ 64 MB</span>
-          <span class="rounded-lg border border-white/10 bg-[#06090F] px-3 py-1.5 text-slate-200">Docs ≤ 25 MB</span>
-          <span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-300">Grupos GHL</span>
-          <span class="rounded-lg border border-teal-500/30 bg-teal-500/10 px-3 py-1.5 text-teal-300">#poll / #btn*</span>
-        </div>
-      </article>
-    </div>
-
-    <!-- Compact 1-Line Technical Strip (Zero repetitive cards) -->
-    <div class="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-      {[
-        { label: 'Reconexión automática', note: 'Backoff + 2 min persistente' },
-        { label: 'Centro de Notificaciones', note: 'Cron Cloudflare cada 5 min' },
-        { label: 'Consumo de Railway', note: 'Monitor en vivo dentro de GHL' },
-        { label: 'Edición y borrado', note: '15 min editar · 48 h eliminar' },
-      ].map((item) => (
-        <div class="flex items-center justify-between rounded-xl border border-white/8 bg-[#06090F] px-4 py-3">
-          <span class="text-xs font-semibold text-white">{item.label}</span>
-          <span class="font-mono text-[10px] text-emerald-400">{item.note}</span>
-        </div>
-      ))}
+            {feature.id === 'dashboard' && (
+              <div class="mt-5 grid grid-cols-3 gap-2 font-mono text-[10px]">
+                <div class="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.07] px-2.5 py-2 text-center text-emerald-300">
+                  Líneas ON
+                </div>
+                <div class="rounded-lg border border-white/10 bg-[#06090F]/90 px-2.5 py-2 text-center text-teal-300">
+                  Sync &lt;1s
+                </div>
+                <div class="rounded-lg border border-white/10 bg-[#06090F]/90 px-2.5 py-2 text-center text-slate-300">
+                  Alertas 5m
+                </div>
+              </div>
+            )}
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>

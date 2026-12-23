@@ -1,166 +1,128 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { SITE_CONFIG } from '../config/site.config';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const realDashboardPath = path.resolve(process.cwd(), 'public/images/dashboard-real.webp');
+const hasRealDashboard = fs.existsSync(realDashboardPath);
 ---
 
-<section class="relative overflow-hidden border-b border-white/8 bg-tech-grid pt-12 pb-20 sm:pt-16 lg:pt-20 lg:pb-28">
+<section class="relative overflow-hidden bg-tech-grid pt-16 pb-20 sm:pt-24 sm:pb-28">
   <div
-    class="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
-    style="background: radial-gradient(58% 60% at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(45, 212, 191, 0.05) 45%, rgba(6, 9, 15, 0) 100%);"
+    class="pointer-events-none absolute inset-x-0 top-0 h-[560px]"
+    style="background: radial-gradient(60% 60% at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(45, 212, 191, 0.05) 42%, rgba(6, 9, 15, 0) 100%);"
+    aria-hidden="true"
   ></div>
 
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-      <!-- Copy Column (Ultra-concise, scannable in < 5 seconds) -->
-      <div class="lg:col-span-6">
-        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-emerald-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-          {SITE_CONFIG.hero.eyebrow}
-        </div>
-
-        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.03]">
-          {SITE_CONFIG.hero.headlineStart}<br />
-          <span class="font-editorial text-[1.15em] font-normal italic tracking-normal text-emerald-400">
-            {SITE_CONFIG.hero.headlineAccent}
-          </span>
-          <br />
-          {SITE_CONFIG.hero.headlineEnd}
-        </h1>
-
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          {SITE_CONFIG.hero.subtitle}
-        </p>
-
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a
-            href="#oferta-fundador"
-            data-checkout-trigger
-            class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 sm:text-base"
-          >
-            <span>{SITE_CONFIG.hero.primaryCta}</span>
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
-
-          <a
-            href="#calculadora"
-            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.07]"
-          >
-            <span>{SITE_CONFIG.hero.secondaryCta}</span>
-            <span class="font-mono text-xs text-teal-300">↓</span>
-          </a>
-        </div>
-
-        <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-400">
-          {SITE_CONFIG.hero.trustPills.map((pill) => (
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="m5 12 5 5L20 7" />
-              </svg>
-              <span>{pill}</span>
-            </span>
-          ))}
-        </div>
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Centered Editorial SaaS Hero -->
+    <div class="mx-auto max-w-4xl text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-emerald-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 subtle-pulse"></span>
+        {SITE_CONFIG.hero.eyebrow}
       </div>
 
-      <!-- Visual Dual-Device Product Composition (GHL Desktop + Mobile QR Overlap) -->
-      <div class="relative lg:col-span-6">
-        <!-- Floating Top Badge -->
-        <div class="absolute -top-4 right-4 z-20 hidden items-center gap-2 rounded-full border border-emerald-500/40 bg-[#0B111C] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-emerald-300 shadow-xl sm:inline-flex">
-          <span class="h-2 w-2 rounded-full bg-emerald-400 pulse-ring"></span>
-          $0 / mes licencia · BYOC
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.7rem] lg:leading-[1.06]">
+        {SITE_CONFIG.hero.headlineLine1}{' '}
+        <span class="font-editorial whitespace-nowrap font-normal italic text-emerald-400">{SITE_CONFIG.hero.headlineAccent}</span>
+        <br />
+        {SITE_CONFIG.hero.headlineLine2}
+      </h1>
+
+      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        {SITE_CONFIG.hero.subtitle}
+      </p>
+
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href="#oferta"
+          data-checkout-trigger
+          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 sm:w-auto sm:text-[15px]"
+        >
+          <span>{SITE_CONFIG.hero.primaryCta}</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <a
+          href="#demo-video"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/14 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.07] sm:w-auto sm:text-[15px]"
+        >
+          <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <span>{SITE_CONFIG.hero.secondaryCta}</span>
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-400">
+        {SITE_CONFIG.hero.trustPills.map((pill) => (
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="m5 12 5 5L20 7" />
+            </svg>
+            <span>{pill}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Real Dashboard SaaS Product Frame -->
+    <div class="relative mx-auto mt-12 max-w-5xl sm:mt-16" data-reveal="visible">
+      <div
+        class="pointer-events-none absolute -inset-x-6 -bottom-10 top-10 rounded-[2rem] opacity-40 blur-3xl"
+        style="background: radial-gradient(50% 50% at 50% 50%, rgba(16, 185, 129, 0.25) 0%, rgba(45, 212, 191, 0.08) 55%, rgba(6, 9, 15, 0) 100%);"
+        aria-hidden="true"
+      ></div>
+
+      <div class="app-frame relative overflow-hidden rounded-2xl">
+        <!-- Minimal SaaS App Window Chrome (no browser address bar clutter) -->
+        <div class="flex items-center justify-between border-b border-white/8 bg-[#090E17]/95 px-4 py-2.5 sm:px-5">
+          <div class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+          </div>
+          <span class="font-mono text-[11px] font-medium text-slate-400">
+            WhatsApp IS · Dashboard General
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            En vivo
+          </span>
         </div>
 
-        <!-- Desktop GHL Window -->
-        <div class="surface-card overflow-hidden rounded-2xl border-white/12">
-          <div class="flex items-center justify-between border-b border-white/8 bg-[#0B0F17] px-4 py-2.5">
-            <div class="flex items-center gap-1.5">
-              <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
-            </div>
-            <span class="font-mono text-[10px] text-slate-400">app.gohighlevel.com · Conversaciones</span>
-            <span class="w-10"></span>
-          </div>
-
-          <div class="grid bg-[#0B0F17] sm:grid-cols-12">
-            <!-- Mini GHL Sidebar -->
-            <div class="hidden border-r border-white/8 bg-[#111827] p-3 sm:col-span-4 sm:block">
-              <div class="flex items-center gap-2 pb-3">
-                <div class="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500/20 font-mono text-[10px] font-bold text-emerald-300">IS</div>
-                <span class="text-xs font-bold text-white">WhatsApp IS</span>
-              </div>
-              <div class="space-y-1 text-[11px]">
-                <div class="rounded-md bg-blue-600/90 px-2.5 py-1.5 font-semibold text-white">Conversaciones</div>
-                <div class="rounded-md px-2.5 py-1.5 text-slate-400">Instancias (5/5)</div>
-                <div class="rounded-md px-2.5 py-1.5 text-slate-400">Workflows GHL</div>
-                <div class="rounded-md px-2.5 py-1.5 text-slate-400">Grupos &amp; Media</div>
-              </div>
-              <div class="mt-4 rounded-lg border border-white/8 bg-[#0B0F17] p-2.5 font-mono text-[10px]">
-                <span class="text-slate-400">Tu Infra</span>
-                <p class="mt-1 text-emerald-400">CF Free + Railway</p>
-              </div>
-            </div>
-
-            <!-- Live Chat Thread -->
-            <div class="p-4 sm:col-span-8 sm:p-5">
-              <div class="flex items-center justify-between border-b border-white/8 pb-3">
-                <div>
-                  <p class="text-xs font-bold text-white">Camila Rojas · +56 9 8412 ••••</p>
-                  <p class="font-mono text-[10px] text-teal-300">Línea #WA1 · Etiqueta wsp-linea-1</p>
-                </div>
-                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                  Sync bidireccional
-                </span>
-              </div>
-
-              <div class="mt-4 space-y-3 text-xs">
-                <div class="max-w-[82%] rounded-xl rounded-tl-none border border-white/10 bg-[#182234] px-3.5 py-2.5 text-slate-200">
-                  Hola, quiero agendar una demo para mi clínica.
-                  <span class="mt-1 block font-mono text-[9px] text-slate-400">WA_TO_GHL · 11:42</span>
-                </div>
-
-                <div class="ml-auto max-w-[84%] rounded-xl rounded-tr-none border border-emerald-500/30 bg-emerald-500/15 px-3.5 py-2.5 text-emerald-50">
-                  ¡Perfecto Camila! Enviado desde Workflow GoHighLevel.
-                  <span class="mt-1 block text-right font-mono text-[9px] text-emerald-300">GHL_TO_WA · Leído ✓✓</span>
-                </div>
-              </div>
-
-              <div class="mt-4 flex items-center justify-start gap-3 rounded-lg border border-white/8 bg-[#111827] px-3 py-2 font-mono text-[10px] text-slate-400 sm:pb-6">
-                <span>Canal: SMS Provider (QR)</span>
-                <span class="text-emerald-400">· Media 64 MB</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Overlapped Mobile Phone Frame (WhatsApp QR + Instant Sync) -->
-        <div class="surface-card mt-4 rounded-2xl border-emerald-500/30 bg-[#0D1422] p-3.5 shadow-2xl sm:ml-auto sm:-mt-7 sm:mr-3 sm:w-64 sm:relative sm:z-10">
-          <div class="flex items-center justify-between border-b border-white/8 pb-2">
-            <span class="font-mono text-[10px] font-semibold text-emerald-300">WhatsApp Vinculado</span>
-            <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[9px] text-emerald-300">CONNECTED</span>
-          </div>
-          <div class="mt-3 flex items-center gap-3">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
-              <svg viewBox="0 0 100 100" class="h-full w-full text-slate-950" fill="currentColor" aria-hidden="true">
-                <rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="7" />
-                <rect x="15" y="15" width="10" height="10" />
-                <rect x="66" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="7" />
-                <rect x="75" y="15" width="10" height="10" />
-                <rect x="6" y="66" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="7" />
-                <rect x="15" y="75" width="10" height="10" />
-                <rect x="44" y="44" width="14" height="14" rx="2" fill="#10B981" />
-                <rect x="66" y="48" width="12" height="12" />
-                <rect x="48" y="70" width="14" height="14" />
-                <rect x="72" y="70" width="16" height="16" />
+        {hasRealDashboard ? (
+          <img
+            src={`${base}/images/dashboard-real.webp`}
+            alt="Dashboard real de WhatsApp IS funcionando dentro de GoHighLevel"
+            class="block h-auto w-full object-cover object-top"
+            width="1600"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+        ) : (
+          <div class="flex aspect-[16/9] w-full flex-col items-center justify-center bg-[#080C14] px-6 text-center">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10">
+              <svg class="h-7 w-7 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M3 9h18M9 21V9" />
               </svg>
             </div>
-            <div class="min-w-0">
-              <p class="truncate text-xs font-bold text-white">5 a 20 líneas activas</p>
-              <p class="font-mono text-[10px] text-slate-400">Sin Meta API · Sin cobro/msg</p>
-            </div>
+            <p class="mt-4 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-300">
+              Espacio reservado · Captura real
+            </p>
+            <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">
+              Dashboard real de WhatsApp IS
+            </h2>
+            <p class="mt-2 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
+              Este marco mostrará exclusivamente la captura real de tu instalación (sin barra del navegador, sin menú externo de GHL y con datos sensibles ocultos).
+            </p>
           </div>
-        </div>
+        )}
       </div>
     </div>
   </div>

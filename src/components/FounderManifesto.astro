@@ -5,61 +5,59 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <section
   id="manifiesto"
   class="relative overflow-hidden bg-[#020D14] text-white"
-  aria-label="Manifiesto del fundador"
+  aria-label="Sección del fundador"
 >
   <!-- Ambient emerald / turquoise / blue stage lighting -->
   <div
-    class="pointer-events-none absolute -left-24 top-1/2 h-[360px] w-[360px] -translate-y-1/2 rounded-full opacity-20 blur-[110px]"
+    class="pointer-events-none absolute -left-24 top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full opacity-22 blur-[125px]"
     style="background: radial-gradient(circle, #10b981 0%, transparent 70%);"
     aria-hidden="true"
   ></div>
   <div
-    class="pointer-events-none absolute -right-24 top-1/3 h-[380px] w-[380px] rounded-full opacity-22 blur-[120px]"
+    class="pointer-events-none absolute -right-24 top-1/3 h-[500px] w-[500px] rounded-full opacity-24 blur-[130px]"
     style="background: radial-gradient(circle, #06b6d4 0%, #1d4ed8 45%, transparent 72%);"
     aria-hidden="true"
   ></div>
 
-  <!-- Top & bottom subtle seamless blends -->
+  <!-- Top & bottom seamless blends -->
   <div
-    class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#020D14] to-transparent"
+    class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#020D14] to-transparent"
     aria-hidden="true"
   ></div>
   <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#052624]/80 to-transparent"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#052624]/80 to-transparent"
     aria-hidden="true"
   ></div>
 
-  <!-- Central 1200px container, compact ~450-550px desktop height -->
+  <!-- Central container, scaled ~40% larger (~620px desktop height, keeping 70/30 ratio) -->
   <div
-    class="relative z-10 mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-14 lg:px-8"
+    class="relative z-10 mx-auto max-w-[1280px] px-4 py-16 sm:px-6 md:py-24 lg:px-8"
     data-reveal
   >
-    <div class="grid items-center gap-8 md:grid-cols-10 md:gap-10">
-      <!-- 70% Message Column (HTML responsive, balanced scale) -->
+    <div class="grid items-center gap-10 md:grid-cols-10 md:gap-12">
+      <!-- 70% Message Column -->
       <div class="order-2 md:order-1 md:col-span-7">
-        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
-          Manifiesto
-        </span>
-
-        <h2 class="mt-4 text-2xl font-extrabold uppercase italic leading-[1.08] tracking-tight text-white sm:text-3xl lg:text-[2.5rem]">
-          No vinimos a competir.{' '}
-          <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-            Vinimos a cambiar las reglas.
+        <h2 class="uppercase italic tracking-tight">
+          <span class="block text-2xl font-bold leading-[1.12] text-white sm:text-3xl lg:whitespace-nowrap lg:text-[2.25rem]">
+            No venimos a competir.
+          </span>
+          <span class="mt-1.5 block bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-[1.75rem] font-black leading-[1.06] text-transparent sm:text-4xl lg:whitespace-nowrap lg:text-[2.75rem]">
+            Venimos a cambiar las reglas.
           </span>
         </h2>
 
-        <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
           Una nueva generación de emprendedores está construyendo con IA lo que antes solo podían desarrollar grandes equipos tecnológicos.
         </p>
 
-        <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-emerald-400 pl-3.5 text-sm">
-          <span class="font-bold text-white">Fabián Cossio</span>
-          <span class="text-xs text-slate-400">Fundador de Idea Sintética · Creador de WhatsApp IS</span>
+        <div class="mt-7 flex flex-wrap items-center gap-x-3.5 gap-y-1 border-l-2 border-emerald-400 pl-4">
+          <span class="text-base font-bold text-white sm:text-lg">Fabián Cossio</span>
+          <span class="text-sm text-slate-400">Fundador de Idea Sintética · Creador de WhatsApp IS</span>
         </div>
 
         <!-- Transition statement & CTA into Commercial Offer -->
-        <div class="mt-7 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p class="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+        <div class="mt-9 flex flex-col gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
             El futuro no se alquila.{' '}
             <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
               Se construye.
@@ -68,7 +66,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
           <a
             href="#oferta"
-            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-5 py-3 text-sm font-extrabold text-[#04161D] shadow-lg shadow-emerald-500/25 transition duration-300 hover:-translate-y-0.5 hover:from-emerald-400 hover:to-cyan-300"
+            class="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-6 py-3.5 text-sm font-extrabold text-[#04161D] shadow-lg shadow-emerald-500/25 transition duration-300 hover:-translate-y-0.5 hover:from-emerald-400 hover:to-cyan-300 sm:text-base"
           >
             <span>Quiero mi propio sistema de WhatsApp</span>
             <span aria-hidden="true">→</span>
@@ -76,9 +74,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
       </div>
 
-      <!-- 30% Founder Portrait Column (scaled down ~35-40%, seamless edge blend) -->
+      <!-- 30% Founder Portrait Column (scaled proportionally ~40% larger) -->
       <div class="order-1 flex justify-center md:order-2 md:col-span-3 md:justify-end">
-        <div class="relative w-[220px] sm:w-[250px] md:w-full md:max-w-[300px] overflow-hidden rounded-2xl">
+        <div class="relative w-[260px] sm:w-[300px] md:w-full md:max-w-[390px] overflow-hidden rounded-2xl">
           <img
             src={`${base}/images/founder-portrait-mobile.webp`}
             alt="Fabián Cossio, fundador de Idea Sintética y creador de WhatsApp IS"

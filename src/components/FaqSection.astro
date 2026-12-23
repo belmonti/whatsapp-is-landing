@@ -2,29 +2,31 @@
 import { SITE_CONFIG } from '../config/site.config';
 ---
 
-<section id="faq" class="border-t border-white/[0.06] bg-[#080C14] py-20 sm:py-24">
+<section id="faq" class="bg-white py-20 sm:py-28">
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8" data-reveal>
     <div class="text-center">
-      <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+      <span class="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700">
         Preguntas frecuentes
-      </p>
-      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white">
-        Respuestas directas.
+      </span>
+      <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-[#071923] sm:text-4xl">
+        Respuestas claras antes de empezar.
       </h2>
     </div>
 
-    <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
+    <div class="mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-6 shadow-sm sm:px-8">
       {SITE_CONFIG.faqs.map((faq, idx) => (
         <details class="group py-5" open={idx === 0}>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-white transition hover:text-emerald-300 sm:text-base">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#071923] transition hover:text-emerald-700">
             <span>{faq.question}</span>
-            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/10 text-emerald-400 transition duration-200 group-open:rotate-45" aria-hidden="true">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-emerald-700 transition duration-200 group-open:rotate-45 group-open:border-emerald-300 group-open:bg-emerald-50" aria-hidden="true">
               +
             </span>
           </summary>
-          <p class="mt-3 pr-8 text-sm leading-relaxed text-slate-400">
-            {faq.answer}
-          </p>
+          <div class="mt-3 space-y-3 pr-8 text-sm leading-relaxed text-slate-600">
+            {faq.answer.split('\n\n').map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
         </details>
       ))}
     </div>

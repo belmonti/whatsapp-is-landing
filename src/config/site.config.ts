@@ -8,8 +8,8 @@ export interface FeatureItem {
   title: string;
   shortDesc: string;
   badge?: string;
-  badgeTone?: 'emerald' | 'amber' | 'teal' | 'slate';
-  span?: 'wide' | 'normal';
+  badgeTone?: 'emerald' | 'amber' | 'teal' | 'blue';
+  variant?: 'hero-dark' | 'accent-teal' | 'light' | 'wide-light';
   icon:
     | 'qr'
     | 'layers'
@@ -51,7 +51,7 @@ export const SITE_CONFIG = {
     canonicalUrl: 'https://ideasintetica.pro/whatsapp',
     tagline: 'Tu WhatsApp. Tu infraestructura. Dentro de GoHighLevel.',
     description:
-      'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel sobre tu propio Cloudflare y Railway. Licencia fundador $47 USD pago único.',
+      'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel sobre tu propia infraestructura. Pago único de $47 USD.',
     ogImage: '/images/dashboard-real.webp',
   },
 
@@ -63,14 +63,9 @@ export const SITE_CONFIG = {
     capacityLimits: {
       defaultSubaccounts: 5,
       defaultWhatsappSlots: 5,
-      expandableUpTo: 20,
     },
   },
 
-  /**
-   * Pasarela de pago preparada para futura activación.
-   * Mantener `enabled: false` durante la revisión comercial previa al lanzamiento.
-   */
   checkout: {
     enabled: false,
     provider: 'pending' as 'pending' | 'stripe' | 'lemonsqueezy' | 'hotmart' | 'custom_url',
@@ -82,8 +77,7 @@ export const SITE_CONFIG = {
 
   /**
    * Video de demostración.
-   * IMPORTANTE: Actualmente apunta a un video PROVISIONAL solo para validar el diseño del reproductor.
-   * Reemplaza `url` y pon `isProvisionalPreview: false` antes de la publicación oficial.
+   * IMPORTANTE: Enlace PROVISIONAL solo para validar el reproductor en vista previa.
    */
   demoVideo: {
     enabled: true,
@@ -95,7 +89,7 @@ export const SITE_CONFIG = {
     title: 'Del instalador a tu primer QR en minutos.',
     placeholderBadge: 'Video provisional de vista previa',
     placeholderHint:
-      'Este enlace se usa solo para probar el reproductor. No corresponde a la demostración definitiva de WhatsApp IS.',
+      'Este enlace se utiliza temporalmente para probar el reproductor. No corresponde a la demostración definitiva del producto.',
     durationLabel: 'Vista previa temporal',
   },
 
@@ -103,8 +97,9 @@ export const SITE_CONFIG = {
     { label: 'Demo', href: '#demo-video' },
     { label: 'Producto', href: '#producto-real' },
     { label: 'IA', href: '#la-ia-lo-hace-posible' },
-    { label: 'Seguridad', href: '#seguridad' },
-    { label: 'Precio', href: '#oferta' },
+    { label: 'Comparativa', href: '#diferencial' },
+    { label: 'Infraestructura', href: '#infraestructura' },
+    { label: 'Oferta $47', href: '#oferta' },
     { label: 'FAQ', href: '#faq' },
   ],
 
@@ -119,8 +114,8 @@ export const SITE_CONFIG = {
     secondaryCta: 'Ver demostración',
     trustPills: [
       'Pago único $47 USD',
-      'Sin mensualidades de licencia',
-      'Infraestructura 100% tuya',
+      'Sin mensualidades propias',
+      'Control total de tus conexiones',
     ],
   },
 
@@ -129,7 +124,7 @@ export const SITE_CONFIG = {
       id: 'dashboard',
       label: 'Dashboard General',
       title: 'Control central de tus líneas y subcuentas',
-      caption: 'Supervisa el estado de conexión, volumen de mensajes y accesos rápidos sin salir de GoHighLevel.',
+      caption: 'Supervisa conexiones, volumen de mensajes y accesos rápidos sin salir de GoHighLevel.',
       image: '/images/dashboard-real.webp',
       alt: 'Captura real del Dashboard General de WhatsApp IS con datos sensibles ocultos',
       routeLabel: 'WhatsApp IS · Dashboard General',
@@ -138,7 +133,7 @@ export const SITE_CONFIG = {
       id: 'constructor',
       label: 'Constructor de mensajes',
       title: 'Diseña mensajes interactivos listos para Workflows',
-      caption: 'Crea encuestas (#poll verificadas) y formatos 1:1 experimentales con vista previa y código listo para Send SMS.',
+      caption: 'Crea encuestas (#poll verificadas) y formatos 1:1 experimentales con vista previa en línea.',
       image: '/images/screen-constructor.webp',
       alt: 'Captura real del Constructor de mensajes de WhatsApp IS',
       routeLabel: 'WhatsApp IS · Constructor de mensajes',
@@ -147,7 +142,7 @@ export const SITE_CONFIG = {
       id: 'grupos',
       label: 'Grupos WhatsApp',
       title: 'Publica en grupos desde Send SMS nativo',
-      caption: 'Sincroniza grupos, autoriza dónde publicar y vincula etiquetas sin saturar tu bandeja de chats 1:1.',
+      caption: 'Sincroniza grupos, autoriza dónde publicar y automatiza anuncios sin saturar tus chats 1:1.',
       image: '/images/screen-grupos.webp',
       alt: 'Captura real de la gestión de Grupos de WhatsApp IS con nombres privados ocultos',
       routeLabel: 'WhatsApp IS · Grupos WhatsApp',
@@ -156,7 +151,7 @@ export const SITE_CONFIG = {
       id: 'notificaciones',
       label: 'Alertas',
       title: 'Centro de Notificaciones cada 5 minutos',
-      caption: 'Monitoreo externo desde Cloudflare con alertas nativas en GoHighLevel, correo o push ante desconexiones.',
+      caption: 'Monitoreo externo desde Cloudflare con alertas nativas en GoHighLevel, correo o push.',
       image: '/images/screen-notificaciones.webp',
       alt: 'Captura real del Centro de Notificaciones de Alertas de WhatsApp IS',
       routeLabel: 'WhatsApp IS · Notificaciones de Alertas',
@@ -165,7 +160,7 @@ export const SITE_CONFIG = {
       id: 'usuarios',
       label: 'Usuarios y accesos',
       title: 'Permisos separados para agencia y clientes',
-      caption: 'Asigna roles MASTER, DUEÑO o EMPLEADO por subcuenta con credenciales individuales y control de sesiones.',
+      caption: 'Roles MASTER, DUEÑO y EMPLEADO por subcuenta con credenciales individuales.',
       image: '/images/screen-usuarios.webp',
       alt: 'Captura real de Usuarios y Accesos de WhatsApp IS con datos personales ocultos',
       routeLabel: 'WhatsApp IS · Usuarios y Accesos',
@@ -181,24 +176,24 @@ export const SITE_CONFIG = {
       {
         id: 'codex',
         name: 'ChatGPT Codex',
-        role: 'Asistente de instalación',
+        role: 'Asistente compatible',
         desc: 'Ejecuta el instalador inteligente y valida cada etapa guiada.',
       },
       {
         id: 'claude',
         name: 'Claude Code',
-        role: 'Asistente de instalación',
-        desc: 'Orquesta variables, despliegues y verificaciones sin código manual.',
+        role: 'Asistente compatible',
+        desc: 'Orquesta variables, despliegues y verificaciones paso a paso.',
       },
       {
         id: 'antigravity',
         name: 'Google Antigravity',
-        role: 'Asistente de instalación',
+        role: 'Asistente compatible',
         desc: 'Acompaña el despliegue en tus cuentas propias y pruebas en GHL.',
       },
     ],
     flow: [
-      { step: '01', label: 'Descargas el instalador', detail: 'Paquete oficial local' },
+      { step: '01', label: 'Descargas el instalador', detail: 'Paquete oficial guiado' },
       { step: '02', label: 'Tu IA configura la infra', detail: 'Cloudflare + Railway + GHL' },
       { step: '03', label: 'WhatsApp activo en GHL', detail: 'Independencia y control' },
     ],
@@ -239,36 +234,40 @@ export const SITE_CONFIG = {
     {
       id: 'qr',
       title: 'Conexión mediante QR',
-      shortDesc: 'Vincula líneas y entrega enlaces privados /connect/:token con PIN.',
+      shortDesc: 'Vincula tus números en segundos y comparte accesos privados protegidos con PIN para tus clientes.',
       badge: 'Disponible',
       badgeTone: 'emerald',
-      span: 'wide',
+      variant: 'hero-dark',
       icon: 'qr',
     },
     {
       id: 'multi-line',
       title: 'Múltiples líneas de WhatsApp',
-      shortDesc: '5 números base incluidos, ampliables hasta 20 según tus recursos.',
-      badge: '5–20 líneas',
+      shortDesc: '5 números base incluidos, ampliables según la capacidad de tu infraestructura.',
+      badge: '5 base',
       badgeTone: 'emerald',
+      variant: 'light',
       icon: 'layers',
     },
     {
       id: 'subaccounts',
       title: 'Administración de subcuentas',
-      shortDesc: 'Aislamiento por cliente con enrutamiento #WA1..#WAN.',
+      shortDesc: 'Aislamiento por cliente con enrutamiento inteligente entre líneas.',
+      variant: 'light',
       icon: 'building',
     },
     {
       id: 'ghl-sync',
       title: 'Envío y recepción en GHL',
-      shortDesc: 'Chats bidireccionales, audios, imágenes, docs y video en tiempo real.',
+      shortDesc: 'Conversaciones bidireccionales, audios, imágenes, documentos y video.',
+      variant: 'light',
       icon: 'message',
     },
     {
       id: 'workflows',
       title: 'Automatizaciones con Workflows',
       shortDesc: 'Dispara mensajes y seguimientos desde el canal nativo de GoHighLevel.',
+      variant: 'light',
       icon: 'workflow',
     },
     {
@@ -277,6 +276,7 @@ export const SITE_CONFIG = {
       shortDesc: 'Opera vía canal SMS de GHL. Validado en piloto; validación ampliada en curso.',
       badge: 'Piloto',
       badgeTone: 'amber',
+      variant: 'light',
       icon: 'sparkles',
     },
     {
@@ -285,6 +285,7 @@ export const SITE_CONFIG = {
       shortDesc: 'Encuestas (#poll) verificadas. Botones, listas y carruseles 1:1 experimentales.',
       badge: '#poll · exp.',
       badgeTone: 'teal',
+      variant: 'light',
       icon: 'list',
     },
     {
@@ -292,66 +293,73 @@ export const SITE_CONFIG = {
       title: 'Dashboard integrado en GHL',
       shortDesc: 'Supervisa líneas, mensajes, estados y alertas sin salir de GoHighLevel.',
       badge: 'Nativo',
-      badgeTone: 'emerald',
-      span: 'wide',
+      badgeTone: 'teal',
+      variant: 'accent-teal',
       icon: 'layout',
     },
     {
       id: 'users',
       title: 'Gestión de usuarios y accesos',
       shortDesc: 'Roles MASTER, DUEÑO y EMPLEADO con permisos separados por subcuenta.',
+      variant: 'light',
       icon: 'users',
     },
     {
       id: 'whitelabel',
       title: 'Personalización White Label',
-      shortDesc: 'Tu logo, paleta y modo claro/oscuro en el panel y portales cliente.',
+      shortDesc: 'Tu marca, colores y modo claro/oscuro en el panel y portales de cliente.',
+      variant: 'light',
       icon: 'palette',
     },
     {
       id: 'infra-monitor',
       title: 'Monitoreo de infraestructura',
-      shortDesc: 'Visualiza consumo de Railway y alertas de desconexión cada 5 min.',
-      span: 'wide',
+      shortDesc: 'Visualiza tu consumo en Railway y recibe alertas de estado cada 5 minutos.',
+      variant: 'wide-light',
       icon: 'activity',
     },
     {
       id: 'installer',
       title: 'Instalador IA y autorreparación',
-      shortDesc: 'Smart Installer activo. Self-Healing local en estabilización (RC).',
+      shortDesc: 'Smart Installer activo. Módulo de autorreparación local en estabilización (RC).',
       badge: 'RC local',
       badgeTone: 'amber',
-      span: 'wide',
+      variant: 'wide-light',
       icon: 'wrench',
     },
   ] satisfies FeatureItem[],
+
+  comparison: {
+    eyebrow: 'Diferencial comercial',
+    title: 'Dos formas de conectar WhatsApp a GoHighLevel.',
+    traditionalTitle: 'Aplicaciones tradicionales',
+    traditionalItems: [
+      'Suscripción mensual.',
+      'Pagos recurrentes por utilizar el software.',
+      'Dependencia de un proveedor externo.',
+    ],
+    whatsappIsTitle: 'WhatsApp IS',
+    whatsappIsBadge: 'Pago único · $47 USD',
+    whatsappIsItems: [
+      'Un único pago de $47 USD.',
+      'Infraestructura propia.',
+      'Costos operativos según consumo.',
+      'Instalación asistida por inteligencia artificial.',
+      'Control de tus conexiones.',
+    ],
+  },
 
   security: {
     eyebrow: 'Seguridad y privacidad',
     title: 'Tus sesiones y datos viven exclusivamente en tu infraestructura.',
     subtitle:
-      'Las sesiones vinculadas mediante WhatsApp mantienen el cifrado de extremo a extremo propio del protocolo de WhatsApp entre dispositivos. Al enrutar el puente en tus propias cuentas de Cloudflare y Railway, Idea Sintética no almacena ni lee tus conversaciones.',
+      'Las sesiones vinculadas mediante WhatsApp mantienen el cifrado de extremo a extremo propio del protocolo de WhatsApp entre dispositivos. Al desplegar el puente en tus propias cuentas, Idea Sintética no almacena ni lee tus conversaciones.',
     pillars: [
-      {
-        title: 'Infraestructura propia',
-        desc: 'Desplegado en tu Cloudflare y tu Railway sin servidores compartidos.',
-      },
-      {
-        title: 'Control de tus datos',
-        desc: 'Credenciales, sesiones e historial residen bajo tu propia cuenta.',
-      },
-      {
-        title: 'Conexiones seguras',
-        desc: 'Comunicación mediante HTTPS/TLS y autorización OAuth directa con GoHighLevel.',
-      },
-      {
-        title: 'Validación criptográfica',
-        desc: 'Protección de accesos y PIN mediante hashing PBKDF2 en tu entorno.',
-      },
-      {
-        title: 'Gestión independiente',
-        desc: 'Administras, reconectas o desconectas cada número cuando lo necesites.',
-      },
+      { title: 'Infraestructura propia', desc: 'Desplegado en tu Cloudflare y Railway sin servidores compartidos.' },
+      { title: 'Control de tus datos', desc: 'Credenciales, sesiones e historial residen bajo tu propia cuenta.' },
+      { title: 'Conexiones seguras', desc: 'Comunicación HTTPS/TLS y autorización OAuth directa con GoHighLevel.' },
+      { title: 'Validación criptográfica', desc: 'Protección de accesos y PIN mediante hashing PBKDF2 en tu entorno.' },
+      { title: 'Gestión independiente', desc: 'Administras, reconectas o desconectas cada número cuando lo necesites.' },
     ],
     scopeNote:
       'Alcance técnico: el cifrado de extremo a extremo aplica al transporte del protocolo de WhatsApp entre dispositivos vinculados. Los mensajes procesados por GoHighLevel se rigen por la seguridad de tu cuenta de GHL. No garantiza inmunidad frente a políticas o bloqueos de WhatsApp.',
@@ -359,49 +367,50 @@ export const SITE_CONFIG = {
 
   infrastructure: {
     eyebrow: 'Tu infraestructura, tu control',
-    title: 'Corre en tus cuentas. Nunca en servidores compartidos.',
+    title: 'Corre en tus cuentas. Escala a tu ritmo.',
     subtitle:
-      'Cada comprador administra sus conexiones, sus datos y su consumo directo en Cloudflare y Railway.',
+      'Cada comprador administra sus conexiones y consumo directamente con sus proveedores.',
     nodes: [
-      { label: 'GoHighLevel', detail: 'CRM y Workflows', accent: 'slate' as const },
-      { label: 'Cloudflare', detail: 'Workers + D1 (Plan Free amplio)', accent: 'teal' as const },
-      { label: 'Railway', detail: 'Motor 24/7 (Hobby ~$5/mes)', accent: 'emerald' as const },
-      { label: 'WhatsApp', detail: 'Líneas vinculadas por QR', accent: 'emerald' as const },
+      { label: 'GoHighLevel', detail: 'CRM y Workflows', highlight: false },
+      { label: 'Cloudflare', detail: 'Plan gratuito amplio', highlight: false },
+      { label: 'Railway', detail: 'GRATIS o desde $5 USD/mes', subdetail: 'Según tu consumo.', highlight: true },
+      { label: 'WhatsApp', detail: 'Líneas vinculadas por QR', highlight: false },
     ],
     costNotice:
-      'Costos externos no incluidos: Cloudflare ofrece plan gratuito amplio; Railway ofrece Trial/Free para pruebas (con pausa por inactividad) y plan Hobby desde ~$5 USD/mes para operación continua 24/7 según consumo.',
+      'Los costos operativos de infraestructura se pagan directamente a cada proveedor según tu consumo real. La licencia de WhatsApp IS no incluye mensualidades propias.',
   },
 
   founderOffer: {
-    eyebrow: 'Oferta comercial',
-    title: 'Licencia vitalicia. Pago único.',
+    eyebrow: 'Oferta Fundador',
+    title: 'Un pago único. Evolución continua.',
     priceUsd: 47,
-    ctaLabel: 'Comprar licencia — $47 USD',
+    ctaLabel: 'Obtener acceso fundador — $47 USD',
+    communityHighlight:
+      'Como fundador podrás acceder a la comunidad privada y participar activamente en la evolución del producto con sugerencias y mejoras.',
     included: [
-      'Licencia vitalicia de WhatsApp IS y actualizaciones',
-      'Instalador Inteligente (Antigravity, Codex, Claude Code)',
-      '5 subcuentas y 5 números base (ampliable hasta 20)',
-      'Panel integrado en GHL, White Label y portales /connect/:token',
-      'Grupos, constructor (#poll) y alertas de estado cada 5 min',
+      'Licencia vitalicia de WhatsApp IS y actualizaciones.',
+      'Instalador inteligente asistido por IA.',
+      'Cinco subcuentas y cinco números base, ampliables según la capacidad del sistema.',
+      'Panel integrado directamente en GoHighLevel.',
+      'Personalización White Label.',
+      'Constructor de mensajes.',
+      'Automatizaciones y envío a grupos.',
+      'Video tutorial de instalación completa.',
+      'Acceso a comunidad privada de WhatsApp o Telegram para actualizaciones, sugerencias y resolución de dudas.',
     ],
-    note: 'El pago único cubre el software. Tu cuenta de GoHighLevel, Cloudflare y Railway corren directamente a tu nombre.',
+    note: 'El pago único cubre la licencia del software. Tus cuentas de GoHighLevel, Cloudflare y Railway se administran directamente a tu nombre según tu consumo.',
   },
 
   faqs: [
     {
-      question: '¿Qué incluye el pago único de $47 USD?',
+      question: '¿Necesito pagar una mensualidad?',
       answer:
-        'La licencia vitalicia de WhatsApp IS, actualizaciones futuras y el Instalador Inteligente. Sin mensualidades hacia Idea Sintética. GoHighLevel, Cloudflare y Railway se contratan directamente a tu nombre.',
-    },
-    {
-      question: '¿La infraestructura es gratuita ilimitada?',
-      answer:
-        'No. Cloudflare Workers + D1 cuenta con un plan gratuito amplio, pero el plan Free de Railway pausa contenedores inactivos. Para operar 24/7 recomendamos Railway Hobby desde ~$5 USD/mes base según tu consumo.',
+        'WhatsApp IS no tiene mensualidades propias. Puedes comenzar utilizando Railway en su plan gratuito y conectar desde uno hasta tres números de WhatsApp, siempre que tu consumo se mantenga dentro de los recursos gratuitos disponibles. Esta capacidad es una estimación de nuestra solución y depende del consumo real, no un límite oficial establecido por Railway.\n\nSi solo necesitas conectar un número y tienes un volumen moderado de mensajes, puedes comenzar sin contratar un plan de pago. Si necesitas mayor capacidad, puedes ampliar tu infraestructura con Railway Hobby, desde $5 USD al mes según consumo, lo que te permite gestionar más números sin contratar una aplicación adicional de $19, $30 o $49 USD mensuales. Cualquier importe adicional se paga directamente a Railway.',
     },
     {
       question: '¿Necesito saber programar para instalarlo?',
       answer:
-        'No. Abres el instalador con tu IA (ChatGPT Codex, Claude Code o Google Antigravity) y sigues el asistente guiado. Solo inicias sesión y autorizas tus cuentas propias.',
+        'No. Recibirás un instalador inteligente que realiza de forma casi autónoma las tareas técnicas con ayuda de Antigravity, Codex o Claude Code. Solo debes seguir las instrucciones del asistente, iniciar sesión en tus cuentas y realizar las autorizaciones que te solicite durante el proceso. Además, recibirás un video explicativo de la instalación completa para que puedas seguir el procedimiento paso a paso.',
     },
     {
       question: '¿Es la API oficial de WhatsApp Business?',
@@ -411,7 +420,12 @@ export const SITE_CONFIG = {
     {
       question: '¿Idea Sintética tiene acceso a mis chats o clientes?',
       answer:
-        'Nunca. Todas tus sesiones, mensajes y credenciales se almacenan exclusivamente en tu propia cuenta de Cloudflare y Railway.',
+        'No. Todas tus sesiones, mensajes y credenciales se almacenan exclusivamente en tu propia cuenta de Cloudflare y Railway.',
+    },
+    {
+      question: '¿Qué pasa si quiero sugerir mejoras o tengo dudas?',
+      answer:
+        'Tendrás acceso a la comunidad privada de WhatsApp o Telegram para recibir actualizaciones, resolver dudas y participar con sugerencias en la evolución de WhatsApp IS.',
     },
   ] satisfies FaqItem[],
 

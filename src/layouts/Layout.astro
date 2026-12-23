@@ -46,21 +46,21 @@ const faqSchema = {
     name: faq.question,
     acceptedAnswer: {
       '@type': 'Answer',
-      text: faq.answer,
+      text: faq.answer.replace(/\n+/g, ' '),
     },
   })),
 };
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#06090F" />
+    <meta name="theme-color" content="#051923" />
     <link rel="canonical" href={SITE_CONFIG.brand.canonicalUrl} />
 
     <!-- Open Graph / WhatsApp sharing -->
@@ -84,16 +84,16 @@ const faqSchema = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </head>
-  <body class="bg-[#06090F] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
+  <body class="bg-white text-[#071923] antialiased selection:bg-emerald-200 selection:text-[#052624]">
     <a
       href="#contenido-principal"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-950"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
     >
       Saltar al contenido
     </a>
@@ -102,31 +102,31 @@ const faqSchema = {
 
     <div
       id="checkout-preview-modal"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-[#051923]/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="checkout-modal-title"
     >
-      <div class="surface-card relative w-full max-w-md rounded-2xl p-6 sm:p-7">
+      <div class="relative w-full max-w-md rounded-2xl border border-emerald-500/25 bg-white p-6 shadow-2xl sm:p-7">
         <button
           type="button"
           data-close-checkout-modal
           aria-label="Cerrar aviso"
-          class="absolute right-4 top-4 rounded-lg border border-white/10 p-2 text-slate-400 transition hover:border-white/25 hover:text-white"
+          class="absolute right-4 top-4 rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
 
-        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-medium text-emerald-300">
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700">
           Acceso Fundador · ${SITE_CONFIG.pricing.founderPriceUsd} USD pago único
         </span>
 
-        <h3 id="checkout-modal-title" class="mt-4 text-lg font-bold text-white">
+        <h3 id="checkout-modal-title" class="mt-4 text-lg font-bold text-[#071923]">
           {SITE_CONFIG.checkout.previewNoticeTitle}
         </h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
           {SITE_CONFIG.checkout.previewNoticeBody}
         </p>
 
@@ -134,7 +134,7 @@ const faqSchema = {
           <button
             type="button"
             data-close-checkout-modal
-            class="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+            class="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-500"
           >
             Entendido
           </button>

@@ -94,10 +94,26 @@ const maxYearly = Math.max(...comparison.items.map((i) => i.yearlyUsd));
       })}
     </div>
 
-    <!-- Discreet Verification & Infra Note -->
-    <p class="mx-auto mt-6 max-w-3xl text-center text-[11px] leading-relaxed text-slate-400">
-      {comparison.disclaimer}
-    </p>
+    <!-- Discreet Verification & Infra Note + Official Source Links -->
+    <div class="mx-auto mt-6 max-w-3xl text-center text-[11px] leading-relaxed text-slate-400">
+      <p>{comparison.disclaimer}</p>
+      <p class="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-slate-500">
+        <span>Fuentes oficiales verificadas el {comparison.verifiedDate}:</span>
+        {comparison.sources.map((src, i) => (
+          <>
+            <a
+              href={src.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline decoration-white/25 underline-offset-2 transition hover:text-emerald-300"
+            >
+              {src.label}
+            </a>
+            {i < comparison.sources.length - 1 && <span aria-hidden="true">·</span>}
+          </>
+        ))}
+      </p>
+    </div>
 
     <!-- Post-Comparison CTA -->
     <div class="mt-8 text-center">

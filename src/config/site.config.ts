@@ -60,10 +60,11 @@ export const SITE_CONFIG = {
     productName: 'WhatsApp IS',
     companyName: 'Idea Sintética',
     domain: 'https://ideasintetica.pro',
-    canonicalUrl: 'https://ideasintetica.pro/whatsapp-is',
+    canonicalUrl: 'https://ideasintetica.pro/whatsapp-is/',
+    seoTitle: 'WhatsApp para GoHighLevel por QR | WhatsApp IS',
     tagline: 'Tu WhatsApp. Tu infraestructura. Dentro de GoHighLevel.',
     description:
-      'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel sobre tu propia infraestructura. Precio de lanzamiento $47 USD pago único hasta el 31 de enero de 2027.',
+      'Conecta WhatsApp a GoHighLevel mediante QR. Automatiza conversaciones con tu propia infraestructura, personaliza tu marca y obtén una licencia vitalicia.',
     ogImage: '/whatsapp-is/images/dashboard-real.webp',
   },
 
@@ -345,8 +346,14 @@ export const SITE_CONFIG = {
 
   comparison: {
     eyebrow: 'Comparativa real de 12 meses',
-    title: '¿Por qué seguir pagando todos los meses por una aplicación que puedes tener como propia?',
-    subtitle: 'Deja de pagar por utilizar una solución que puedes tener como propia.',
+    title: 'Una alternativa de pago único a GoGHL, WaGHL y Wazzap.',
+    subtitle: 'Deja de pagar por utilizar una solución que puedes tener como propia. WhatsApp GHL sin mensualidad de software.',
+    verifiedDate: '23 de diciembre de 2026',
+    sources: [
+      { label: 'Wazzap', url: 'https://www.wazzap.mx/precios' },
+      { label: 'WaGHL', url: 'https://waghl.com/' },
+      { label: 'GoGHL', url: 'https://goghl.ai/es/' },
+    ],
     items: [
       {
         name: 'WaGHL',

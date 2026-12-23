@@ -48,11 +48,11 @@ export const SITE_CONFIG = {
     productName: 'WhatsApp IS',
     companyName: 'Idea Sintética',
     domain: 'https://ideasintetica.pro',
-    canonicalUrl: 'https://ideasintetica.pro/whatsapp',
+    canonicalUrl: 'https://ideasintetica.pro/whatsapp-is',
     tagline: 'Tu WhatsApp. Tu infraestructura. Dentro de GoHighLevel.',
     description:
       'Conecta tus números de WhatsApp mediante QR, automatiza conversaciones y administra tus conexiones desde GoHighLevel sobre tu propia infraestructura. Pago único de $47 USD.',
-    ogImage: '/whatsapp/images/dashboard-real.webp',
+    ogImage: '/whatsapp-is/images/dashboard-real.webp',
   },
 
   pricing: {
